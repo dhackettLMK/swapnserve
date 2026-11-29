@@ -1,0 +1,53 @@
+# Swap'n'Serve
+
+> A Limerick nonprofit for the betterment of the city: free clothing swaps, the Swap'n'Serve Cup 5-a-side football tournament, a hackathon and volunteering.
+
+Swap'N'Serve is a Limerick-based umbrella nonprofit, founded in 2025 by David Hackett. It celebrates the city's strengths and challenges the barriers holding it back, creating opportunities, resources and a stage for people who have been overlooked. Work runs through community projects, upskilling and local talent, towards lasting social, economic, political and cultural regeneration, with excellence, dignity and public transparency at the heart of everything.
+
+Three programmes carry that work: the clothing swap (the flagship event, with donated second-hand clothing going down a runway at the Swap'N'Serve 3 & Fashion Show), the Swap'n'Serve Cup (a 32-team 5-a-side football tournament with €1,000 prize money and permanent goals left in the community afterwards), and a hackathon for multidisciplinary Marketing, Finance and Engineering students and graduates.
+
+So far the clothing swaps have moved more than 4,000 items of clothing with 75 volunteers across 5 schools, with leftovers passed to over 10 Limerick charities.
+
+## Pages
+
+- [Home](/): What Swap'N'Serve is, the official statement, impact figures, programmes and how to help.
+- [Volunteer](/volunteer): Open roles, availability and the volunteer application form.
+- [Swap'n'Serve Cup](/cup): The 5-a-side football tournament, entry, prizes and how to register a team.
+- [Cup format](/cup/format): How the 32-team tournament works, groups, Cup and Plate brackets and match lengths.
+- [Tournament](/cup/tournament): Fixtures and results for the Cup.
+- [Press room](/press): Newsroom hub with stories, profiles and media information.
+- [Blog](/press/blog): All published stories, newest first.
+- [The Cup story](/press/cup): The Cup explained for journalists and partners.
+- [About](/press/about): Who we are, our mission and how to contact us.
+
+## Blog
+
+- [Limerick's talent behind the Swap'n'Serve Cup](/press/blog/limericks-talent-behind-the-swapnserve-cup): The people building the Cup, with profiles of the organisers, players and supporters involved.
+- [Limerick Leader: entrepreneur organises sustainability event](/press/blog/limerick-leader-swapnserve-2-sustainability-event): Coverage of the clothing swap as a sustainability event in Limerick.
+- [I Love Limerick: the Swap'n'Serve community project](/press/blog/ilovelimerick-swapnserve-community-project): A local feature on the project and its community aims.
+- [Irish Independent: the focus goes beyond fashion](/press/blog/irish-independent-swapnserve-beyond-fashion): National coverage of what the clothing event is really about.
+- [Limerick Leader: entrepreneur is on a winner with contest](/press/blog/limerick-leader-swapnserve-cup-showcase-talent): Coverage of the Cup as a way to showcase local talent.
+
+## People
+
+- [David Hackett](/press/people/david-hackett): Founder and chairman.
+- [Ben O'Shaughnessy](/press/people/ben-oshaughnessy): Contributor to the Cup.
+- [Darren Nwankwo](/press/people/darren-nwankwo): Contributor to the Cup.
+- [Tamera Keogh](/press/people/tamera-keogh): Contributor to the Cup.
+- [Excel Ahmed](/press/people/excel-ahmed): Contributor to the Cup.
+- [Sean Leddin](/press/people/sean-leddin): Contributor to the Cup.
+- [Oluchi Okoli](/press/people/oluchi-okoli): Contributor to the Cup.
+- [Ryan Beni Dijopang](/press/people/ryan-beni-dijopang): Contributor to the Cup.
+- [Ikeaka Akwajah](/press/people/ikeaka-akwajah): Contributor to the Cup.
+- [Craig Dawson](/press/people/craig-dawson): Contributor to the Cup.
+- [Azeezat Muniru](/press/people/azeezat-muniru): Contributor to the Cup.
+- [Chris O'Connor](/press/people/chris-oconnor): Contributor to the Cup.
+- [Shekinah Makere](/press/people/shekinah-makere): Contributor to the Cup.
+- [The Ncube brothers](/press/people/ncube-brothers): Valentino and Mduduzi Ncube, contributors to the Cup.
+- [Jeff Chucks](/press/people/jeff-chucks): Contributor to the Cup.
+- [Owen Talabi](/press/people/owen-talabi): Contributor to the Cup.
+
+## Optional
+
+- [Press kit](/press/kit): Boilerplate, logos and downloadable media for journalists.
+- [Think we missed something?](/volunteer/propose): A short form for people to send a skill, an interest or a proposal.
