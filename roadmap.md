@@ -39,5 +39,6 @@
 - [x] Find and import confidently identified public photos for the Thirty Under Thirty honourees; leave uncertain matches blank (10 portraits imported)
 
 ## Tournament Control Centre
+- [x] Show every match's planned and updated kick-off with pace comparison; verified all 46 real fixtures, search, organiser/operator access and desktop/mobile display.
 - [x] Registration, draw, Cup/Plate progression, brackets, live centre, schedule, corrections, results and export at /cup/control.
 - [x] Simulated a full 46-match dummy tournament in the browser; test data cleared.

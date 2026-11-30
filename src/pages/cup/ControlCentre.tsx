@@ -13,13 +13,16 @@ import {
   teamName, unlockDraw, type ControlState, type ScheduledMatch,
 } from "@/lib/control/engine";
 import { Bracket, MatchCard } from "@/components/control/Bracket";
+import { MatchTimes, Timetable } from "@/components/control/Timetable";
+import { paceLabel } from "@/lib/control/timetable";
 
 const TOKEN_KEY = "cup_admin_token";
-type Tab = "setup" | "draw" | "brackets" | "live" | "results";
+type Tab = "setup" | "draw" | "brackets" | "timetable" | "live" | "results";
 const TABS: { id: Tab; label: string; admin?: boolean }[] = [
   { id: "setup", label: "Tournament Setup", admin: true },
   { id: "draw", label: "Team Draw", admin: true },
   { id: "brackets", label: "Brackets" },
+  { id: "timetable", label: "Match Timetable" },
   { id: "live", label: "Live Match Centre" },
   { id: "results", label: "Results & Standings" },
 ];
@@ -206,7 +209,8 @@ function Live({ state, update, schedule, admin, now }: { state: ControlState; up
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[hsl(var(--note-gold-light))]">{m.status === "In progress" ? "Current match" : m.result ? "Completed" : "Next up"} · {m.id}</p>
               <h2 className="font-section text-3xl font-bold uppercase text-white">{compLabel(m)}</h2>
-              <p className="text-sm text-white/60">{m.durationMin}-minute match · kick-off {time(m.estimatedKickoff)}{m.delayedMin > 0 && ` (planned ${time(m.plannedKickoff)})`}</p>
+              <p className="text-sm text-white/60">{m.durationMin}-minute match · {paceLabel(m.plannedKickoff, m.estimatedKickoff)}</p>
+              <div className="mt-3 text-primary-foreground"><MatchTimes match={m} /></div>
             </div>
             <p className={cn("font-section text-6xl font-bold tabular-nums md:text-8xl", remainingMs(m, m.timing, now) < 0 ? "text-red-300" : "text-white")} aria-label="Time remaining">
               {clock(remainingMs(m, m.timing, now))}
@@ -237,6 +241,7 @@ function Live({ state, update, schedule, admin, now }: { state: ControlState; up
       {following && (
         <section className={cn(panel, "border-[hsl(var(--note-gold))]/40")} aria-label="Next match">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[hsl(var(--note-gold-light))]">Next match · {following.id} · {time(following.estimatedKickoff)}</p>
+          <div className="my-3 text-primary-foreground"><MatchTimes match={following} /></div>
           <p className="mt-1 text-sm uppercase text-white/60">{compLabel(following)}</p>
           <p className="font-section text-xl font-bold text-white">
             {following.teamA != null ? teamName(state, following.teamA) : `Awaiting ${sourceLabel(following.a).toLowerCase()}`} <span className="text-white/40">v</span> {following.teamB != null ? teamName(state, following.teamB) : `Awaiting ${sourceLabel(following.b).toLowerCase()}`}
@@ -251,11 +256,13 @@ function Live({ state, update, schedule, admin, now }: { state: ControlState; up
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[44rem] text-sm text-white/80">
-            <thead className="text-left text-[11px] uppercase tracking-wider text-white/40"><tr><th className="py-2">Kick-off</th><th>Match</th><th>Round</th><th>Fixture</th><th>Status</th><th /></tr></thead>
+            <thead className="text-left text-[11px] uppercase tracking-wider text-white/40"><tr><th className="py-2">Planned</th><th>Expected / actual</th><th>Pace</th><th>Match</th><th>Round</th><th>Fixture</th><th>Status</th><th /></tr></thead>
             <tbody>
               {schedule.map((x) => (
                 <tr key={x.id} className={cn("border-t border-white/5", x.id === m?.id && "bg-white/[0.06]")}>
-                  <td className="py-1.5 tabular-nums">{time(x.estimatedKickoff)}{x.delayedMin > 0 && !x.result && <span className="ml-1 text-xs text-amber-300">+{x.delayedMin}</span>}</td>
+                  <td className="py-1.5 tabular-nums font-semibold">{time(x.plannedKickoff)}</td>
+                  <td className="tabular-nums">{time(x.estimatedKickoff)}</td>
+                  <td className={cn("pr-3 text-xs whitespace-nowrap", x.delayedMin > 0 ? "text-destructive" : "text-success")}>{paceLabel(x.plannedKickoff, x.estimatedKickoff)}</td>
                   <td className="font-mono text-xs">{x.id}</td>
                   <td>{compLabel(x)}</td>
                   <td>{x.teamA != null ? teamName(state, x.teamA) : "TBC"} v {x.teamB != null ? teamName(state, x.teamB) : "TBC"}{x.winner != null && <span className="ml-2 text-emerald-300">({teamName(state, x.winner)})</span>}</td>
@@ -373,6 +380,7 @@ function Console({ token, onSignOut }: { token: string; onSignOut: () => void })
       </nav>
       {tab === "setup" && mode === "admin" && <Setup state={state} update={update} token={token} />}
       {tab === "draw" && mode === "admin" && <Draw state={state} update={update} resolved={resolved} />}
+      {tab === "timetable" && <Timetable state={state} schedule={schedule} now={now} />}
       {tab === "brackets" && (
         <div className="space-y-5">
           <section className={panel}><h3 className="mb-3 font-section text-lg font-bold text-white">Round 1</h3>
