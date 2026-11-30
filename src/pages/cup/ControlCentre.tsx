@@ -15,6 +15,7 @@ import {
 import { Bracket, MatchCard } from "@/components/control/Bracket";
 import { MatchTimes, Timetable } from "@/components/control/Timetable";
 import { paceLabel } from "@/lib/control/timetable";
+import { Raffle } from "@/components/control/Raffle";
 
 const TOKEN_KEY = "cup_admin_token";
 type Tab = "setup" | "draw" | "brackets" | "timetable" | "live" | "results";
@@ -109,7 +110,7 @@ function Setup({ state, update, token }: { state: ControlState; update: Update; 
 }
 
 // ------------------------------------------------------------------- draw
-function Draw({ state, update, resolved }: { state: ControlState; update: Update; resolved: Map<string, ReturnType<typeof resolveMatches> extends Map<string, infer R> ? R : never> }) {
+function Draw({ state, update, resolved, saving }: { state: ControlState; update: Update; saving: boolean; resolved: Map<string, ReturnType<typeof resolveMatches> extends Map<string, infer R> ? R : never> }) {
   const problems = drawProblems(state);
   return (
     <div className="space-y-5">
@@ -123,10 +124,11 @@ function Draw({ state, update, resolved }: { state: ControlState; update: Update
         ) : (
           <>
             <div className="text-sm text-white/70">{problems.length ? problems.map((p) => <p key={p}>{p}</p>) : <p>All 32 teams are in. Review the list, then lock the draw.</p>}</div>
-            <button className={cn(gold, "ml-auto px-6 py-3 text-base")} disabled={problems.length > 0} onClick={() => act(state, update, generateDraw, "Draw generated and locked")}>GENERATE TOURNAMENT DRAW</button>
+            <button className={cn(gold, "ml-auto px-6 py-3 text-base")} disabled={problems.length > 0 || !!state.drawOrder} onClick={() => act(state, update, generateDraw, "Draw generated and locked")}>GENERATE TOURNAMENT DRAW</button>
           </>
         )}
       </div>
+      <Raffle state={state} update={update} saving={saving} />
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {MATCHES.filter((m) => m.stage === "R1").map((d) => {
           const m = resolved.get(d.id)!;
@@ -134,7 +136,7 @@ function Draw({ state, update, resolved }: { state: ControlState; update: Update
           return state.drawLocked ? <MatchCard key={d.id} state={state} m={m} /> : (
             <div key={d.id} className="rounded-md border border-white/10 bg-white/[0.03] p-2.5 text-sm text-white/70">
               <p className="text-[10px] uppercase tracking-wider text-white/40">{d.id}</p>
-              <p>{teamName(state, a)}</p><p className="text-white/30">v</p><p>{teamName(state, b)}</p>
+              <p>{state.drawOrder ? ((d.index - 1) * 2 < (state.raffleRevealed ?? 0) ? teamName(state, state.drawOrder[(d.index - 1) * 2]) : "To be revealed") : teamName(state, a)}</p><p className="text-white/30">v</p><p>{state.drawOrder ? ((d.index - 1) * 2 + 1 < (state.raffleRevealed ?? 0) ? teamName(state, state.drawOrder[(d.index - 1) * 2 + 1]) : "To be revealed") : teamName(state, b)}</p>
             </div>
           );
         })}
@@ -379,7 +381,7 @@ function Console({ token, onSignOut }: { token: string; onSignOut: () => void })
         ))}
       </nav>
       {tab === "setup" && mode === "admin" && <Setup state={state} update={update} token={token} />}
-      {tab === "draw" && mode === "admin" && <Draw state={state} update={update} resolved={resolved} />}
+      {tab === "draw" && mode === "admin" && <Draw state={state} update={update} resolved={resolved} saving={saving} />}
       {tab === "timetable" && <Timetable state={state} schedule={schedule} now={now} />}
       {tab === "brackets" && (
         <div className="space-y-5">

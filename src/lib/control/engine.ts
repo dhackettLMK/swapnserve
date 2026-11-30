@@ -53,6 +53,9 @@ export interface ControlState {
   teams: TeamEntry[];
   drawLocked: boolean;
   drawGeneratedAt?: string;
+  /** Raffle order maps opening fixture slots to stable team numbers. */
+  drawOrder?: number[];
+  raffleRevealed?: number;
   eventDate: string; // YYYY-MM-DD
   startTime: string; // HH:MM
   tournamentPaused?: boolean;
@@ -195,6 +198,7 @@ export function generateDraw(state: ControlState, now = new Date()): ControlStat
   const problems = drawProblems(state);
   if (problems.length) throw new Error(problems[0]);
   if (state.drawLocked) throw new Error("The draw is already locked.");
+  if (state.drawOrder && state.raffleRevealed !== TEAM_COUNT) throw new Error("Reveal all 32 teams before locking the raffle draw.");
   return { ...state, drawLocked: true, drawGeneratedAt: now.toISOString(), history: log(state, "Draw generated and locked", now) };
 }
 
@@ -204,7 +208,7 @@ export function hasActivity(state: ControlState): boolean {
 
 export function unlockDraw(state: ControlState, now = new Date()): ControlState {
   if (hasActivity(state)) throw new Error("Matches have already started. Results must be cleared before the draw can be unlocked.");
-  return { ...state, drawLocked: false, drawGeneratedAt: undefined, history: log(state, "Draw unlocked", now) };
+  return { ...state, drawLocked: false, drawGeneratedAt: undefined, drawOrder: undefined, raffleRevealed: undefined, history: log(state, "Draw unlocked", now) };
 }
 
 // ------------------------------------------------------------- resolution
@@ -222,7 +226,7 @@ export function resolveMatches(state: ControlState): Map<string, ResolvedMatch> 
   const out = new Map<string, ResolvedMatch>();
   const slot = (s: Source): number | null => {
     if (!state.drawLocked) return null;
-    if (s.kind === "team") return s.team;
+    if (s.kind === "team") return state.drawOrder?.[s.team - 1] ?? s.team;
     const m = out.get(s.match);
     return m ? (s.kind === "winner" ? m.winner : m.loser) : null;
   };

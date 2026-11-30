@@ -19,3 +19,4 @@
 - Share the Cup sold-out notice and spectator invitation across promotions and Cup pages; closing team capacity must preserve existing squad management, payments and prepaid roster completion.
 - The Tournament Control Centre (/cup/control) keeps its whole state as one versioned JSON row in `control_centre`, saved through the passcode-gated `control` function with optimistic version checks; the pure engine in `src/lib/control/engine.ts` derives every fixture from match-ID sources, so results and corrections never move teams by hand.
 - Control Centre timetables compare the engine's immutable planned kick-offs with estimated or actual times through the shared timetable helpers, so delays never erase the pace benchmark.
+- Raffle mode persists a permutation of stable team numbers and a reveal count in the control state; opening fixture sources resolve through that permutation and the draw locks only after all reveals, preserving downstream progression.
