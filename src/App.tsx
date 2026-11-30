@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import CupHome from "./pages/cup/CupHome.tsx";
+import ControlCentre from "./pages/cup/ControlCentre";
 import CupAdmin from "./pages/cup/CupAdmin.tsx";
 import CupTournament from "./pages/cup/CupTournament.tsx";
 import CupFormat from "./pages/cup/CupFormat.tsx";
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/cup" element={<CupHome />} />
           <Route path="/admin" element={<CupAdmin />} />
           <Route path="/cup/admin" element={<CupAdmin />} />
+          <Route path="/cup/control" element={<ControlCentre />} />
           <Route path="/cup/tournament" element={<CupTournament />} />
           <Route path="/cup/format" element={<CupFormat />} />
           <Route path="/press" element={<PressHome />} />

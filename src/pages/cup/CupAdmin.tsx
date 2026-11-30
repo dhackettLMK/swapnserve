@@ -356,6 +356,9 @@ function AdminConsole({ token, onSignOut }: { token: string; onSignOut: () => vo
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-display font-bold">Cup admin</h1>
         <div className="flex gap-2">
+          <Button asChild size="sm">
+            <a href="/cup/control">Tournament Control Centre</a>
+          </Button>
           <Button variant="outline" size="sm" onClick={refresh}>
             <RefreshCw size={14} /> Refresh
           </Button>

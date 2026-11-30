@@ -37,3 +37,7 @@
 - [x] Redesign the Cup page as a clean event landing page with integrated registration
 - [x] Turn the public tournament page into a visual 32-team Cup and Plate bracket
 - [x] Find and import confidently identified public photos for the Thirty Under Thirty honourees; leave uncertain matches blank (10 portraits imported)
+
+## Tournament Control Centre
+- [x] Registration, draw, Cup/Plate progression, brackets, live centre, schedule, corrections, results and export at /cup/control.
+- [x] Simulated a full 46-match dummy tournament in the browser; test data cleared.

@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      control_centre: {
+        Row: {
+          id: string
+          state: Json
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          id?: string
+          state?: Json
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          id?: string
+          state?: Json
+          updated_at?: string
+          version?: number
+        }
+        Relationships: []
+      }
       cup_waitlist: {
         Row: {
           created_at: string
