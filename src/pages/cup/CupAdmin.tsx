@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import CupLayout from "@/components/cup/CupLayout";
 import MoneyPanel from "@/components/cup/MoneyPanel";
+import AdminExportPanel from "@/components/cup/AdminExportPanel";
 import VolunteersPanel from "@/components/cup/VolunteersPanel";
 import InsightsPanel from "@/components/cup/InsightsPanel";
 import { ConfigNotice, KitDot, StatusBadge } from "@/components/cup/CupUi";
@@ -367,6 +368,8 @@ function AdminConsole({ token, onSignOut }: { token: string; onSignOut: () => vo
           </Button>
         </div>
       </div>
+
+      <AdminExportPanel token={token} insights={list.data} />
 
       {/* Totals */}
       <div className="grid gap-4 sm:grid-cols-3">

@@ -1,5 +1,9 @@
 # Roadmap
 
+## Admin data export
+- [x] Add a passcode-protected ZIP export with a deduplicated contact list and every admin dataset.
+- [x] Test contact merging and spreadsheet safety, then verify a real admin download.
+
 ## Sold-out Cup
 - [x] Mark Cup promotions and pages SOLD OUT and invite spectators for free food, local musicians and poets.
 - [x] Close new team checkouts without disrupting existing squads or paid sessions.

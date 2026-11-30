@@ -3,6 +3,7 @@ import { getSignupContext } from "./signupContext";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { getSupabase } from "./supabase";
 import { getStripeEnvironment } from "./stripe";
+import type { AdminExportData } from "./adminExport";
 import type {
   AdminListResponse,
   CreateTeamResponse,
@@ -134,6 +135,8 @@ export const cupApi = {
   admin: {
     list: (token: string) =>
       invoke<AdminListResponse>("admin", { action: "list" }, { "x-admin-token": token }),
+    exportData: (token: string) =>
+      invoke<AdminExportData>("admin", { action: "export" }, { "x-admin-token": token }),
     generateGroups: (
       token: string,
       opts: { group_size: number; qualifiers_per_group: number },

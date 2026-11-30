@@ -1,7 +1,7 @@
 // Swap'n'Serve Cup — organiser-only admin endpoint.
 // Guarded by the ADMIN_TOKEN secret (sent as the `x-admin-token` header). No
 // user accounts: the organiser types a passcode that must match the secret.
-// Actions: list | generate-groups | generate-knockout | record-match | reset.
+// Actions: list | export | generate-groups | generate-knockout | record-match | reset.
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { json, preflight } from "../_shared/cors.ts";
 import { supabaseAdmin } from "../_shared/supabaseAdmin.ts";
@@ -119,6 +119,41 @@ Deno.serve(async (req) => {
       const { data: proposals } = await supabase
         .from("volunteer_proposals").select("*").order("created_at", { ascending: false });
       return json({ applications: applications ?? [], proposals: proposals ?? [] });
+    }
+
+    // ------------------------------------------------------------- export
+    // A fresh, complete snapshot for the passcode holder. Public and anonymous
+    // roles still have no read access to any of these private records.
+    if (action === "export") {
+      const [teams, players, payments, applications, proposals, waitlist, tournaments, groups, groupTeams, matches] = await Promise.all([
+        supabase.from("teams").select("*").order("created_at"),
+        supabase.from("players").select("*").order("created_at"),
+        supabase.from("payments").select("*").order("created_at"),
+        supabase.from("volunteer_submissions").select("*").order("created_at"),
+        supabase.from("volunteer_proposals").select("*").order("created_at"),
+        supabase.from("cup_waitlist").select("*").order("created_at"),
+        supabase.from("tournament").select("*").order("created_at"),
+        supabase.from("groups").select("*"),
+        supabase.from("group_teams").select("*"),
+        supabase.from("matches").select("*").order("created_at"),
+      ]);
+      const results = [teams, players, payments, applications, proposals, waitlist, tournaments, groups, groupTeams, matches];
+      if (results.some((result) => result.error)) {
+        return json({ error: "Could not prepare a complete export. Nothing was downloaded; please try again." }, 503);
+      }
+      return json({
+        exported_at: new Date().toISOString(),
+        teams: teams.data ?? [],
+        players: players.data ?? [],
+        payments: payments.data ?? [],
+        volunteer_applications: applications.data ?? [],
+        volunteer_proposals: proposals.data ?? [],
+        cup_waitlist: waitlist.data ?? [],
+        tournament: tournaments.data ?? [],
+        groups: groups.data ?? [],
+        group_teams: groupTeams.data ?? [],
+        matches: matches.data ?? [],
+      });
     }
 
     // ---------------------------------------------------------------- list
