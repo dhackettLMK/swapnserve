@@ -9,6 +9,7 @@ import CupLayout from "@/components/cup/CupLayout";
 import MoneyPanel from "@/components/cup/MoneyPanel";
 import AdminExportPanel from "@/components/cup/AdminExportPanel";
 import VolunteersPanel from "@/components/cup/VolunteersPanel";
+import AdminContactName from "@/components/cup/AdminContactName";
 import InsightsPanel from "@/components/cup/InsightsPanel";
 import { ConfigNotice, KitDot, StatusBadge } from "@/components/cup/CupUi";
 import { BracketView } from "@/components/cup/TournamentView";
@@ -532,7 +533,7 @@ function AdminConsole({ token, onSignOut }: { token: string; onSignOut: () => vo
                     )}
                   </td>
                   <td className="py-2 pr-3 text-xs text-muted-foreground">
-                    {row.team.captain_name}
+                    <AdminContactName name={row.team.captain_name} phone={row.team.captain_phone} />
                     <br />
                     {row.team.captain_email}
                     <br />
@@ -556,7 +557,7 @@ function AdminConsole({ token, onSignOut }: { token: string; onSignOut: () => vo
                           {row.players.map((p, i) => (
                             <li key={p.id} className="flex min-w-0 gap-2">
                               <span className="text-muted-foreground">{i + 1}.</span>
-                              <span className="font-medium">{p.full_name}</span>
+                              <span className="font-medium"><AdminContactName name={p.full_name} phone={p.phone} /></span>
                               <span className="truncate text-muted-foreground">{p.email}</span>
                             </li>
                           ))}
@@ -577,7 +578,7 @@ function AdminConsole({ token, onSignOut }: { token: string; onSignOut: () => vo
                           {row.players.map((p) => (
                             <div key={p.id} className="rounded-xl border border-border bg-card p-3 text-sm">
                               <div className="mb-1 flex flex-wrap items-center gap-2">
-                                <span className="font-medium">{p.full_name}</span>
+                                <span className="font-medium"><AdminContactName name={p.full_name} phone={p.phone} /></span>
                                 {p.is_captain && (
                                   <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
                                     Captain

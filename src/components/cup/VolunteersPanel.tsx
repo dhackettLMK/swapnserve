@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { cupApi } from "@/lib/cupApi";
+import AdminContactName from "./AdminContactName";
 
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-IE", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -26,7 +27,7 @@ export default function VolunteersPanel({ token }: { token: string }) {
         {apps.map((v) => (
           <div key={v.id} className="space-y-1 rounded-xl border border-border bg-card p-4">
             <div className="flex items-baseline justify-between gap-2">
-              <p className="font-semibold">{v.full_name}</p>
+              <p className="font-semibold"><AdminContactName name={v.full_name} phone={v.phone} /></p>
               <span className="text-xs text-muted-foreground">{when(v.created_at)}</span>
             </div>
             {v.age_group !== "18+" && (
@@ -53,7 +54,7 @@ export default function VolunteersPanel({ token }: { token: string }) {
             {props.map((p) => (
               <div key={p.id} className="space-y-1 rounded-xl border border-border bg-card p-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <p className="font-semibold">{p.full_name}</p>
+                  <p className="font-semibold"><AdminContactName name={p.full_name} phone={p.phone} /></p>
                   <span className="text-xs text-muted-foreground">{when(p.created_at)}</span>
                 </div>
                 <p className="text-sm">
