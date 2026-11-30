@@ -22,4 +22,5 @@
 - Raffle mode persists a permutation of stable team numbers and a reveal count in the control state; opening fixture sources resolve through that permutation and the draw locks only after all reveals, preserving downstream progression.
 - Control Centre squads are read as names only through the passcode-gated control function and matched by registration ID, or a unique exact name for legacy entries; this keeps contact details off stream and never rewrites a live draw to attach players.
 - Tournament resets replace only the versioned Control Centre state through its existing save flow after typed confirmation; registered squads and payments are not deleted, making repeat testing safe for registration data.
-- Reveal celebrations use one bounded, resize-aware canvas with semantic colours and stop after nine seconds; reduced-motion skips effects, and unmount cancels frames so repeated reveals remain lightweight.
+- Raffle reveals use a single preloaded cinematic video, replayed per reveal; media completion triggers the reveal, with timeout/error fallback, and reduced-motion uses a still so media availability never blocks the draw.
+- Generated reveal media uses Assets pointers in production and smaller bundled copies in local preview because the local server does not proxy the media CDN.
