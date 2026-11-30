@@ -29,3 +29,9 @@ export function revealTeam(state: ControlState, now = new Date()): ControlState 
   const next = { ...state, raffleRevealed: count };
   return count === TEAM_COUNT ? generateDraw(next, now) : next;
 }
+
+/** Reveal a complete opening fixture atomically, including an older half-revealed pair. */
+export function revealMatchup(state: ControlState, now = new Date()): ControlState {
+  const next = revealTeam(state, now);
+  return (next.raffleRevealed ?? 0) % 2 === 0 ? next : revealTeam(next, now);
+}

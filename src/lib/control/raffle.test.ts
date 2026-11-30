@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emptyState, recordResult, resolveMatches } from "./engine";
-import { beginRaffle, randomOrder, revealTeam } from "./raffle";
+import { beginRaffle, randomOrder, revealMatchup, revealTeam } from "./raffle";
 
 const ready = () => {
   const state = emptyState();
@@ -8,6 +8,24 @@ const ready = () => {
   return state;
 };
 describe("raffle draw", () => {
+  it("reveals two teams as one fixture per press and locks after 16 match-ups", () => {
+    let state = beginRaffle(ready(), Array.from({ length: 32 }, (_, i) => 32 - i));
+    for (let fixture = 1; fixture <= 16; fixture++) {
+      state = revealMatchup(state);
+      expect(state.raffleRevealed).toBe(fixture * 2);
+      expect(state.drawLocked).toBe(fixture === 16);
+    }
+    const first = resolveMatches(state).get("R1-01");
+    expect([first?.teamA, first?.teamB]).toEqual([32, 31]);
+    expect(() => revealMatchup(state)).toThrow();
+  });
+  it("completes a saved half-revealed fixture without skipping its opponent", () => {
+    const partial = revealTeam(beginRaffle(ready()));
+    const resumed = revealMatchup(partial);
+    expect(resumed.raffleRevealed).toBe(2);
+    expect(resumed.drawOrder).toEqual(partial.drawOrder);
+    expect(revealMatchup(resumed).raffleRevealed).toBe(4);
+  });
   it("includes every one of the 32 teams once", () => {
     expect(randomOrder().sort((a, b) => a - b)).toEqual(Array.from({ length: 32 }, (_, i) => i + 1));
   });
