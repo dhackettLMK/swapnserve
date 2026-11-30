@@ -39,6 +39,7 @@
 - [x] Find and import confidently identified public photos for the Thirty Under Thirty honourees; leave uncertain matches blank (10 portraits imported)
 
 ## Tournament Control Centre
+- [x] Replace angular pack graphics with fluid ribbons, fireworks, balloons and diagonal galloping horses; verified repeated reveals, named squads, mobile celebration, reload and reduced motion with isolated writes.
 - [x] Add a typed-confirmation tournament reset with keep/clear team options; verified both resets, reload, fresh raffle, sign-up reimport and mobile confirmation using isolated writes without changing real tournament or registrations.
 - [x] Refresh the organiser screens with liquid glass and a classic football pack reveal; real named squads, 32 reveals, reload/resume and phone layouts verified using isolated writes without changing the real draw.
 - [x] Add stream-ready Raffle Mode with one-at-a-time animated reveals, saved progress and automatic fixture pairing; verified 32 reveals, reload/resume and mobile using isolated browser saves without changing the live draw.

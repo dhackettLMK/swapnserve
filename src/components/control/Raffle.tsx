@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { TEAM_COUNT, drawProblems, hasActivity, teamName, type ControlState } from "@/lib/control/engine";
 import { beginRaffle, revealTeam } from "@/lib/control/raffle";
 import { namedPlayers, type RegisteredSquad } from "@/lib/control/rosters";
+import { RevealCelebration } from "./RevealCelebration";
 
 function PackArtwork() {
   return <div className="flex flex-col items-center gap-3 px-6 text-center">
@@ -27,6 +28,7 @@ export function Raffle({ state, update, saving, squads, rosterError }: {
   const [spinning, setSpinning] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [inspected, setInspected] = useState<number | null>(null);
+  const [celebration, setCelebration] = useState(0);
   const stage = useRef<HTMLDivElement>(null);
   const timeout = useRef<ReturnType<typeof setTimeout>>();
   const reduced = useReducedMotion();
@@ -46,7 +48,7 @@ export function Raffle({ state, update, saving, squads, rosterError }: {
     return () => document.removeEventListener("fullscreenchange", onFullscreen);
   }, []);
   const close = (next: boolean) => {
-    if (!next) { clearTimeout(timeout.current); setSpinning(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+    if (!next) { clearTimeout(timeout.current); setSpinning(false); setCelebration(0); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
     setOpen(next);
   };
   const prepare = async () => {
@@ -59,11 +61,11 @@ export function Raffle({ state, update, saving, squads, rosterError }: {
   };
   const reveal = () => {
     if (spinning || saving || complete) return;
-    setInspected(null); setSpinning(true);
+    setInspected(null); setSpinning(true); setCelebration((value) => value + 1);
     timeout.current = setTimeout(async () => {
       try { await update((s) => revealTeam(s)); } catch (e) { toast.error((e as Error).message); }
       setSpinning(false);
-    }, reduced ? 200 : 3800);
+    }, reduced ? 200 : 4600);
   };
   return <>
     <div className="flex flex-wrap items-center justify-between gap-4 border-b border-primary-foreground/15 pb-5 text-primary-foreground">
@@ -75,6 +77,7 @@ export function Raffle({ state, update, saving, squads, rosterError }: {
         <Dialog.Content ref={stage} className="raffle-stage fixed inset-0 z-50 flex flex-col overflow-y-auto font-cup-body text-primary-foreground focus:outline-none">
           <Dialog.Title className="sr-only">Live raffle draw</Dialog.Title>
           <Dialog.Description className="sr-only">Cup team reveals and named squads.</Dialog.Description>
+          <RevealCelebration sequence={celebration} reduced={!!reduced} />
           <div aria-hidden="true" className="raffle-pitch" /><div aria-hidden="true" className="raffle-beam raffle-beam-left" /><div aria-hidden="true" className="raffle-beam raffle-beam-right" />
           <header className="raffle-glass relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-primary-foreground/15 px-4 py-3 md:px-8">
             <div className="flex items-center gap-3"><Trophy className="text-accent" size={22} /><div><p className="font-section text-sm font-bold uppercase">Swap'N'Serve Cup</p><p className="text-xs text-accent">Live team draw · Limerick</p></div></div>
@@ -84,19 +87,18 @@ export function Raffle({ state, update, saving, squads, rosterError }: {
             <div className="text-center"><p className="font-section text-xs font-semibold uppercase text-accent">{complete ? "All teams drawn" : "The opening round"}</p><h2 className="mt-2 font-section text-2xl font-bold md:text-4xl">Fixture {String(pair + 1).padStart(2, "0")} <span className="text-primary-foreground/45">/ 16</span></h2></div>
             <div className="raffle-reveal w-full" aria-live="polite" aria-busy={spinning}>
               <AnimatePresence mode="wait">
-                {spinning ? <motion.div key="opening" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-full flex-col items-center justify-center gap-4">
+                {spinning ? <motion.div key="opening" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.08, filter: "blur(8px)" }} transition={{ duration: 0.45 }} className="flex h-full flex-col items-center justify-center gap-4">
                   <div className="relative grid h-80 w-64 place-items-center md:h-96 md:w-80">
-                    <motion.div className="raffle-pack absolute inset-0" animate={reduced ? {} : { rotateY: [0, -12, 12, 0], scale: [0.92, 1, 1.03, 1] }} transition={{ duration: 2.6 }}>
-                      <motion.div className="raffle-pack-half raffle-pack-half-left" animate={reduced ? {} : { x: [0, 0, -190], rotate: [0, 0, -18], opacity: [1, 1, 0] }} transition={{ duration: 3.7, times: [0, 0.7, 1] }} />
-                      <motion.div className="raffle-pack-half raffle-pack-half-right" animate={reduced ? {} : { x: [0, 0, 190], rotate: [0, 0, 18], opacity: [1, 1, 0] }} transition={{ duration: 3.7, times: [0, 0.7, 1] }} />
-                      <motion.div className="absolute inset-0 grid place-items-center" animate={reduced ? {} : { opacity: [1, 1, 0], scale: [1, 1, 1.15] }} transition={{ duration: 3.7, times: [0, 0.7, 1] }}><PackArtwork /></motion.div>
+                    <motion.div className="raffle-silk absolute inset-0" animate={reduced ? {} : { rotateY: [18, -8, 0], y: [12, -8, 0], scale: [0.9, 1, 1.06], opacity: [0, 1, 1, 0] }} transition={{ duration: 4.6, ease: [0.22, 1, 0.36, 1] }}>
+                      <motion.div className="raffle-ribbon raffle-ribbon-left" animate={reduced ? {} : { rotate: [-12, -22, -70], x: [0, -5, -100], opacity: [0, 1, 0] }} transition={{ duration: 4.6, ease: "easeInOut" }} />
+                      <motion.div className="raffle-ribbon raffle-ribbon-right" animate={reduced ? {} : { rotate: [12, 22, 70], x: [0, 5, 100], opacity: [0, 1, 0] }} transition={{ duration: 4.6, ease: "easeInOut" }} />
+                      <motion.div className="absolute inset-0 grid place-items-center" animate={reduced ? {} : { opacity: [0, 1, 1, 0], scale: [0.8, 1, 1, 1.15] }} transition={{ duration: 4.6, times: [0, 0.2, 0.78, 1] }}><PackArtwork /></motion.div>
                     </motion.div>
-                    <motion.div className="raffle-door absolute inset-y-4 w-1" animate={reduced ? {} : { scaleY: [0, 1, 1], scaleX: [1, 1, 100], opacity: [0, 0.9, 0] }} transition={{ duration: 3.7, times: [0, 0.7, 1] }} />
                   </div>
                   <p className="font-section text-sm font-semibold uppercase text-accent">Drawing team {count + 1}…</p>
-                </motion.div> : <motion.div key={`team-${shown}`} initial={reduced ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="grid h-full items-center gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
+                </motion.div> : <motion.div key={`team-${shown}`} initial={reduced ? false : { opacity: 0, y: 18, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} className="grid h-full items-center gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
                   <div className="relative mx-auto w-64 md:w-80">
-                    <div className="raffle-team-card relative flex min-h-80 flex-col items-center justify-center gap-4 px-7 py-8 text-center md:min-h-96">
+                    <div className="relative flex min-h-80 flex-col items-center justify-center gap-4 px-4 py-8 text-center md:min-h-96">
                       {team ? <>
                         <div className="flex w-full items-center justify-between text-xs font-semibold text-accent"><span>TEAM {String(team.number).padStart(2, "0")}</span><Trophy size={18} /></div>
                         <img src={logo} alt="Swap'N'Serve" className="mt-2 w-32 brightness-0 invert" /><img src={cup} alt="Cup" className="h-10 w-auto" />
@@ -117,7 +119,7 @@ export function Raffle({ state, update, saving, squads, rosterError }: {
                 </motion.div>}
               </AnimatePresence>
             </div>
-            <div className="raffle-glass grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-lg border border-primary-foreground/15 px-4 py-4 md:gap-8 md:px-6">
+            <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 border-y border-primary-foreground/15 px-4 py-4 md:gap-8 md:px-6">
               {[0, 1].map((side) => <div key={side} className="contents">{side === 1 && <span className="font-section text-sm font-bold text-accent">VS</span>}<div className="min-w-0 text-center"><p className="mb-2 text-xs uppercase text-primary-foreground/50">Team {side === 0 ? "A" : "B"}</p><p className="break-words font-section text-base font-bold md:text-xl">{order && pair * 2 + side < count ? teamName(state, order[pair * 2 + side]) : "To be revealed"}</p></div></div>)}
             </div>
             {complete && <p className="text-center text-sm text-accent">All 16 fixtures are locked and ready.</p>}

@@ -369,13 +369,8 @@ html {
 .raffle-beam-left { left: 12%; transform: rotate(-24deg); }
 .raffle-beam-right { right: 12%; transform: rotate(24deg); }
 .raffle-reveal { min-height: 26rem; }
-.raffle-pack { perspective: 900px; filter: drop-shadow(var(--pack-shadow)); }
-.raffle-pack-half { position: absolute; inset: 0; background: var(--pack-material); border: 2px solid hsl(var(--accent)); }
-.raffle-pack-half::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 22px, hsl(var(--note-gold-light) / 0.09) 22px 24px); }
-.raffle-pack-half-left { clip-path: polygon(0 8%, 30% 0, 50% 0, 50% 100%, 0 92%); }
-.raffle-pack-half-right { clip-path: polygon(50% 0, 70% 0, 100% 8%, 100% 92%, 50% 100%); }
-.raffle-door { background: hsl(var(--note-gold-light)); box-shadow: 0 0 40px hsl(var(--note-gold) / 0.6); }
-.raffle-team-card { isolation: isolate; background: var(--pack-edge); clip-path: polygon(0 8%, 30% 0, 70% 0, 100% 8%, 100% 89%, 50% 100%, 0 89%); filter: drop-shadow(var(--pack-shadow)); }
-.raffle-team-card::before { content: ''; position: absolute; inset: 2px; z-index: -1; clip-path: inherit; background: var(--pack-material); }
-.raffle-team-card::after { content: ''; position: absolute; z-index: -1; inset: 2px; clip-path: inherit; background: repeating-linear-gradient(135deg, transparent 0 26px, hsl(var(--note-gold-light) / 0.04) 26px 28px); }
+.raffle-silk { perspective: 1000px; }
+.raffle-ribbon { position: absolute; inset: 0 8%; border: 1px solid hsl(var(--note-gold-light) / 0.7); border-radius: 48% 52% 44% 56% / 60% 36% 64% 40%; background: linear-gradient(130deg, transparent 20%, hsl(var(--primary) / 0.3) 46%, hsl(var(--note-gold-light) / 0.18) 50%, transparent 54%); }
+.raffle-ribbon-left { transform-origin: 50% 85%; }
+.raffle-ribbon-right { transform-origin: 50% 15%; }
 @media (max-width: 767px) { .raffle-reveal { min-height: 26rem; } }
