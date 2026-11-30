@@ -146,6 +146,17 @@ export function emptyState(): ControlState {
   };
 }
 
+/** Clears tournament activity only; registration records and payments are never changed. */
+export function resetTournament(state: ControlState, keepTeams = true): ControlState {
+  const fresh = emptyState();
+  return {
+    ...fresh,
+    eventDate: state.eventDate,
+    startTime: state.startTime,
+    teams: keepTeams ? state.teams.map((team) => ({ ...team })) : fresh.teams,
+  };
+}
+
 /** Coerces stored JSON into a complete state, tolerating older or partial rows. */
 export function normaliseState(raw: unknown): ControlState {
   const base = emptyState();

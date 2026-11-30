@@ -18,6 +18,7 @@ import { paceLabel } from "@/lib/control/timetable";
 import { Raffle } from "@/components/control/Raffle";
 import { Button } from "@/components/ui/button";
 import { namedPlayers, type RegisteredSquad } from "@/lib/control/rosters";
+import { ResetTournament } from "@/components/control/ResetTournament";
 
 const TOKEN_KEY = "cup_admin_token";
 type Tab = "setup" | "draw" | "brackets" | "timetable" | "live" | "results";
@@ -385,6 +386,7 @@ function Console({ token, onSignOut }: { token: string; onSignOut: () => void })
             </Button>
           ))}
         </div>
+        {mode === "admin" && <ResetTournament update={update} saving={saving} onReset={() => setTab("setup")} />}
         <p className="ml-auto text-xs text-primary-foreground/50" aria-live="polite">{saving ? "Saving" : error ? <span className="text-destructive">{error}</span> : "Saved and synced"}</p>
         <Button variant="ghost" className="text-xs text-primary-foreground/50 hover:text-primary-foreground" onClick={onSignOut}>Sign out</Button>
       </div>

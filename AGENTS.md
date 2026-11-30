@@ -21,3 +21,4 @@
 - Control Centre timetables compare the engine's immutable planned kick-offs with estimated or actual times through the shared timetable helpers, so delays never erase the pace benchmark.
 - Raffle mode persists a permutation of stable team numbers and a reveal count in the control state; opening fixture sources resolve through that permutation and the draw locks only after all reveals, preserving downstream progression.
 - Control Centre squads are read as names only through the passcode-gated control function and matched by registration ID, or a unique exact name for legacy entries; this keeps contact details off stream and never rewrites a live draw to attach players.
+- Tournament resets replace only the versioned Control Centre state through its existing save flow after typed confirmation; registered squads and payments are not deleted, making repeat testing safe for registration data.
