@@ -25,6 +25,10 @@ export default {
         "cup-body": ["var(--font-cup-body)"],
       },
       colors: {
+        control: {
+          background: "hsl(var(--control-background))",
+          surface: "hsl(var(--control-surface))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

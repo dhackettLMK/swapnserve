@@ -35,13 +35,18 @@ Deno.serve(async (req) => {
     }
 
     if (body.action === "registered-teams") {
-      const [{ data: teams }, { data: payments }] = await Promise.all([
+      const [{ data: teams, error: teamsError }, { data: payments, error: paymentsError }, { data: players, error: playersError }] = await Promise.all([
         supabase.from("teams").select("id, name, status, captain_name, created_at").order("created_at"),
         supabase.from("payments").select("team_id, amount_cents, status, covers_player_ids, player_id"),
+        supabase.from("players").select("team_id, full_name, created_at").order("created_at"),
       ]);
+      if (teamsError || paymentsError || playersError) throw teamsError ?? paymentsError ?? playersError;
       const ids = new Set(registeredTeamIds(teams ?? [], (payments ?? []) as never));
       return json({
-        teams: (teams ?? []).map((t) => ({ name: t.name, captain: t.captain_name, registered: ids.has(t.id) })),
+        teams: (teams ?? []).map((t) => ({
+          id: t.id, name: t.name, captain: t.captain_name, registered: ids.has(t.id),
+          players: (players ?? []).filter((p) => p.team_id === t.id && p.full_name?.trim()).map((p) => p.full_name.trim()),
+        })),
       });
     }
 

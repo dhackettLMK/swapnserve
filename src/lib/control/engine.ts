@@ -26,6 +26,8 @@ export interface TeamEntry {
   number: number;
   name: string;
   captain: string;
+  /** Links a named squad without changing stable tournament numbering or draw order. */
+  registrationId?: string;
   /** Organiser approved a name that matches another entry. */
   duplicateApproved?: boolean;
 }

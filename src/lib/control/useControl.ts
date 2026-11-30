@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase";
 import { normaliseState, type ControlState } from "./engine";
+import type { RegisteredSquad } from "./rosters";
 
 async function call<T>(token: string, body: unknown): Promise<T> {
   const { data, error } = await getSupabase().functions.invoke("control", { body, headers: { "x-admin-token": token } });
@@ -15,7 +16,7 @@ async function call<T>(token: string, body: unknown): Promise<T> {
 }
 
 export const fetchRegisteredTeams = (token: string) =>
-  call<{ teams: { name: string; captain: string; registered: boolean }[] }>(token, { action: "registered-teams" });
+  call<{ teams: RegisteredSquad[] }>(token, { action: "registered-teams" });
 
 /** Loads the shared tournament, polls for other operators' changes and saves with version checks. */
 export function useControl(token: string) {
