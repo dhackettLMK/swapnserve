@@ -16,6 +16,7 @@
 - Keep the verbatim official statement and shared organisation summary in the mission content module so homepage, FAQs and press boilerplate stay aligned without altering historical reporting.
 - Anonymous page-view submissions are write-only, with database validation of bounded site paths and random UUID visitor IDs; grant public inserts only on those two columns so IDs and timestamps remain server-controlled.
 - Enforce closed entry modes before creating checkout sessions, while retaining fulfilment for previously paid sessions so registration changes never discard existing payments.
+- Keep registration availability separate from the fixed tournament size in the shared capacity evaluator, so accepting replacement sign-ups never changes the live draw.
 - Share the Cup sold-out notice and spectator invitation across promotions and Cup pages; closing team capacity must preserve existing squad management, payments and prepaid roster completion.
 - The Tournament Control Centre (/cup/control) keeps its whole state as one versioned JSON row in `control_centre`, saved through the passcode-gated `control` function with optimistic version checks; the pure engine in `src/lib/control/engine.ts` derives every fixture from match-ID sources, so results and corrections never move teams by hand.
 - Control Centre timetables compare the engine's immutable planned kick-offs with estimated or actual times through the shared timetable helpers, so delays never erase the pace benchmark.

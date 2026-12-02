@@ -1,5 +1,9 @@
 # Roadmap
 
+## Registration despite 32 teams
+- [x] Keep team registration open beyond 32 without changing free-agent limits or the tournament draw.
+- [x] Deploy and verify the registration form against the live capacity response (32 teams, team registration open); all five capacity tests pass.
+
 ## Admin data export
 - [x] Add a passcode-protected ZIP export with a deduplicated contact list and every admin dataset.
 - [x] Test contact merging and spreadsheet safety, then verify a real admin download.

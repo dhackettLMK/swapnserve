@@ -1,20 +1,20 @@
-// Swap'n'Serve Cup capacity: 32 team places, free-agent squads included.
+// The tournament has 32 places, but team sign-ups remain open for withdrawals.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 
 export const MAX_TEAMS = 32;
 
 export interface CupCapacity {
   teams: number;
-  /** No new team can be created. */
+  /** Whether new team registration is closed (independent of tournament size). */
   teams_full: boolean;
   /** No new free agent can be placed (no squad with space and no place for a new squad). */
   free_agents_full: boolean;
 }
 
 export function evaluateCapacity(teamCount: number, poolSquadSizes: number[]): CupCapacity {
-  const teamsFull = teamCount >= MAX_TEAMS;
+  const tournamentFull = teamCount >= MAX_TEAMS;
   const squadHasSpace = poolSquadSizes.some((n) => n < 7);
-  return { teams: teamCount, teams_full: teamsFull, free_agents_full: teamsFull && !squadHasSpace };
+  return { teams: teamCount, teams_full: false, free_agents_full: tournamentFull && !squadHasSpace };
 }
 
 export async function getCapacity(supabase: SupabaseClient): Promise<CupCapacity> {
