@@ -10,7 +10,7 @@ describe("timetable pace", () => {
   it("compares a late kick-off against the unchanged planned time", () => {
     const state = { ...emptyState(), eventDate: "2026-12-12", startTime: "15:00" };
     const schedule = buildSchedule(state, new Date("2026-12-12T15:05:00").getTime());
-    expect(schedule[1].plannedKickoff.toTimeString().slice(0, 5)).toBe("15:07");
+    expect(schedule[1].plannedKickoff.toTimeString().slice(0, 5)).toBe("15:06");
     expect(paceLabel(schedule[1].plannedKickoff, schedule[1].estimatedKickoff)).toBe("5 min behind");
     expect(finishPace(schedule)?.label).toBe("5 min behind");
   });

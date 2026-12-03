@@ -67,7 +67,7 @@ export interface ControlState {
 }
 
 export const TEAM_COUNT = 32;
-export const CHANGEOVER_MIN = 1;
+export const CHANGEOVER_MIN = 0;
 /** Half-time break added to the final's slot (not to its playing clock). */
 export const FINAL_HALF_TIME_MIN = 2;
 /** Minutes a fixture occupies the pitch, including any half-time break. */

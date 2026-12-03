@@ -27,4 +27,4 @@
 - Raffle reveals use a single preloaded cinematic video, replayed per reveal; media completion triggers the reveal, with timeout/error fallback, and reduced-motion uses a still so media availability never blocks the draw.
 - Generated reveal media uses Assets pointers in production and smaller bundled copies in local preview because the local server does not proxy the media CDN.
 - Admin contact names share a validated sms: link helper; normalise Irish local numbers and leave missing numbers unlinked so messaging uses the saved recipient without automatic sends.
-- Control Centre: "n/a" teams are withdrawals resolved as no-time byes, never paired together (R1 or Plate R16); 1-min changeover plus 2-min final half-time, so the running order stays accurate.
+- Control Centre: "n/a" teams are withdrawals resolved as no-time byes, never paired together (R1 or Plate R16); no changeover gap plus 2-min final half-time, so the running order stays accurate.

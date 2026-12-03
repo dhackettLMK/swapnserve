@@ -19,10 +19,10 @@ export function RunningOrder({ state, schedule }: { state: ControlState; schedul
   const lines = schedule.map((m) => m.bye
     ? `Bye (${round(m)}): ${teamName(state, m.winner)} goes through`
     : `${matchTime(m.plannedKickoff)} to ${matchTime(new Date(m.plannedKickoff.getTime() + slotMin(m) * 60_000))}  ${side(m, "a")} v ${side(m, "b")}  (${round(m)}${m.stage === "F" ? ", incl. 2 min half-time" : ""})`);
-  const copy = () => navigator.clipboard?.writeText(lines.join("\n"));
+  const copy = () => navigator.clipboard?.writeText(["Games run back to back with no gaps. A team more than 5 minutes late for kick-off has its game voided.", ...lines].join("\n"));
   return <section className="space-y-3 rounded-2xl border border-primary-foreground/15 p-5 print:border-0 print:text-black" aria-label="Running order">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h3 className="font-section text-xl font-bold">Running order for the day</h3>
+      <div><h3 className="font-section text-xl font-bold">Running order for the day</h3><p className="mt-1 text-sm opacity-70">Games run back to back with no gaps. A team more than 5 minutes late for kick-off has its game voided.</p></div>
       <div className="flex gap-2 print:hidden">
         <button type="button" onClick={copy} className="rounded-full border border-primary-foreground/30 px-4 py-1.5 text-sm font-semibold">Copy</button>
         <button type="button" onClick={() => window.print()} className="rounded-full border border-primary-foreground/30 px-4 py-1.5 text-sm font-semibold">Print</button>

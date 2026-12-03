@@ -110,25 +110,25 @@ describe("result corrections", () => {
 });
 
 describe("scheduling", () => {
-  it("kicks off Round 1 every 7 minutes from 3pm and finishes with the final and half-time", () => {
+  it("kicks off Round 1 every 6 minutes from 3pm and finishes with the final and half-time", () => {
     const s = drawn();
     const sch = buildSchedule(s);
     const hm = (d: Date) => d.toTimeString().slice(0, 5);
     expect(hm(startDate(s))).toBe("15:00");
-    expect(hm(sch[1].plannedKickoff)).toBe("15:07");
-    expect(hm(sch[15].plannedKickoff)).toBe("16:45");
-    expect(hm(sch[15].estimatedEnd)).toBe("16:51");
+    expect(hm(sch[1].plannedKickoff)).toBe("15:06");
+    expect(hm(sch[15].plannedKickoff)).toBe("16:30");
+    expect(hm(sch[15].estimatedEnd)).toBe("16:36");
     expect(sch[16].id).toBe("C-R16-01");
     expect(sch[17].id).toBe("P-R16-01");
     expect(sch.slice(-2).map((m) => m.id)).toEqual(["P-F", "C-F"]);
-    expect(hm(sch[45].estimatedEnd)).toBe("21:33");
+    expect(hm(sch[45].estimatedEnd)).toBe("20:48");
   });
   it("pushes later kick-offs back when a match starts late", () => {
     const s = drawn();
     const late = new Date("2026-12-12T15:05:00").getTime();
     const sch = buildSchedule(s, late);
     expect(sch[0].delayedMin).toBe(5);
-    expect(sch[1].estimatedKickoff.toTimeString().slice(0, 5)).toBe("15:12");
+    expect(sch[1].estimatedKickoff.toTimeString().slice(0, 5)).toBe("15:11");
   });
 });
 
