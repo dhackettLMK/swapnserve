@@ -54,3 +54,14 @@ describe("raffle draw", () => {
     expect(() => beginRaffle(ready(), Array(32).fill(1))).toThrow();
   });
 });
+describe("withdrawn teams in the raffle", () => {
+  it("never pairs two n/a teams, in Round 1 or the Plate", async () => {
+    const { withdrawnClash } = await import("./engine");
+    const s = ready(); s.teams[30].name = "n/a"; s.teams[31].name = "n/aa";
+    for (let i = 0; i < 200; i++) {
+      const st = beginRaffle(s);
+      expect(withdrawnClash(s, st.drawOrder!)).toBe(false);
+    }
+    expect(() => beginRaffle(s, Array.from({ length: 32 }, (_, i) => i + 1))).toThrow(/withdrawn/);
+  });
+});

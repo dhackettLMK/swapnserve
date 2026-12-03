@@ -35,7 +35,7 @@ export interface TeamEntry {
 export interface MatchResult {
   /** Team number of the winner, so a stale result can be detected after a correction. */
   winner: number;
-  method: "normal" | "penalties";
+  method: "normal" | "penalties" | "walkover";
   recordedAt: string;
 }
 
@@ -67,7 +67,16 @@ export interface ControlState {
 }
 
 export const TEAM_COUNT = 32;
-export const CHANGEOVER_MIN = 2;
+export const CHANGEOVER_MIN = 1;
+/** Half-time break added to the final's slot (not to its playing clock). */
+export const FINAL_HALF_TIME_MIN = 2;
+/** Minutes a fixture occupies the pitch, including any half-time break. */
+export const slotMin = (d: MatchDef) => d.durationMin + (d.stage === "F" ? FINAL_HALF_TIME_MIN : 0);
+
+/** Withdrawn places are entered as "n/a" (or variants like "n/aa", "N/A"). */
+export const isWithdrawnName = (name: string) => /^\s*n\s*\/?\s*a+\s*$/i.test(name);
+export const isWithdrawn = (state: ControlState, n: number | null) =>
+  n != null && isWithdrawnName(state.teams[n - 1]?.name ?? "");
 export const STAGE_DURATION: Record<Stage, number> = { R1: 6, R16: 8, QF: 8, SF: 8, F: 12 };
 export const STAGE_LABEL: Record<Stage, string> = {
   R1: "Round 1",
@@ -207,11 +216,28 @@ export function drawProblems(state: ControlState): string[] {
 const log = (s: ControlState, text: string, now: Date): HistoryEntry[] =>
   [{ at: now.toISOString(), text }, ...s.history].slice(0, 500);
 
+/**
+ * Withdrawn ("n/a") teams must never meet each other: not in Round 1, and not in
+ * the Plate Round of 16 (losers of R1-k and R1-k+8 meet), so every one is a bye.
+ */
+export function withdrawnClash(state: ControlState, order: readonly number[]): boolean {
+  const w = (slot: number) => isWithdrawn(state, order[slot] ?? slot + 1);
+  for (let i = 0; i < 16; i++) {
+    if (w(2 * i) && w(2 * i + 1)) return true;
+  }
+  for (let k = 0; k < 8; k++) {
+    if ([2 * k, 2 * k + 1].some(w) && [2 * (k + 8), 2 * (k + 8) + 1].some(w)) return true;
+  }
+  return false;
+}
+
 export function generateDraw(state: ControlState, now = new Date()): ControlState {
   const problems = drawProblems(state);
   if (problems.length) throw new Error(problems[0]);
   if (state.drawLocked) throw new Error("The draw is already locked.");
   if (state.drawOrder && state.raffleRevealed !== TEAM_COUNT) throw new Error("Reveal all 32 teams before locking the raffle draw.");
+  const order = state.drawOrder ?? Array.from({ length: TEAM_COUNT }, (_, i) => i + 1);
+  if (withdrawnClash(state, order)) throw new Error("Two withdrawn (n/a) teams would play each other. Use Raffle Mode, or renumber so each n/a team faces a real team.");
   return { ...state, drawLocked: true, drawGeneratedAt: now.toISOString(), history: log(state, "Draw generated and locked", now) };
 }
 
@@ -247,7 +273,12 @@ export function resolveMatches(state: ControlState): Map<string, ResolvedMatch> 
   for (const d of MATCHES) {
     const teamA = slot(d.a);
     const teamB = slot(d.b);
-    const res = state.results[d.id];
+    let res = state.results[d.id];
+    // A withdrawn team gives its opponent a bye: the real team advances automatically.
+    if (!res && teamA != null && teamB != null) {
+      const wa = isWithdrawn(state, teamA), wb = isWithdrawn(state, teamB);
+      if (wa !== wb) res = { winner: wa ? teamB : teamA, method: "walkover", recordedAt: "" };
+    }
     const valid = res && teamA != null && teamB != null && (res.winner === teamA || res.winner === teamB);
     out.set(d.id, {
       ...d, teamA, teamB,
@@ -312,6 +343,7 @@ export function recordResult(
   if (!m) throw new Error("Unknown match.");
   if (m.teamA == null || m.teamB == null) throw new Error("Both teams must be confirmed before a result is recorded.");
   if (state.results[matchId]) throw new Error("This match already has a result. Use Correct result instead.");
+  if (m.result?.method === "walkover") throw new Error("This is a bye against a withdrawn team. The other team goes through automatically.");
   const winner = side === "A" ? m.teamA : m.teamB;
   const t = state.timing[matchId] ?? {};
   const timing = {
@@ -391,6 +423,8 @@ export interface ScheduledMatch extends ResolvedMatch {
   estimatedEnd: Date;
   status: MatchStatus;
   delayedMin: number;
+  /** Walkover against a withdrawn team: no pitch time is used. */
+  bye: boolean;
   timing: MatchTiming;
 }
 
@@ -413,7 +447,9 @@ export function buildSchedule(state: ControlState, now?: number): ScheduledMatch
     const m = resolved.get(d.id)!;
     const t = state.timing[d.id] ?? {};
     const plannedKickoff = planned;
-    planned += (d.durationMin + CHANGEOVER_MIN) * MIN;
+    const bye = m.result?.method === "walkover";
+    const slot = bye ? 0 : slotMin(d);
+    if (!bye) planned += (slot + CHANGEOVER_MIN) * MIN;
 
     let kickoff = t.overrideKickoff ? Date.parse(t.overrideKickoff) : cursor;
     if (t.startedAt) kickoff = Date.parse(t.startedAt);
@@ -421,9 +457,9 @@ export function buildSchedule(state: ControlState, now?: number): ScheduledMatch
     const end = t.completedAt
       ? Date.parse(t.completedAt)
       : t.startedAt
-        ? Math.max(now ?? 0, kickoff + d.durationMin * MIN + (t.pausedMs ?? 0))
-        : kickoff + d.durationMin * MIN;
-    cursor = end + CHANGEOVER_MIN * MIN;
+        ? Math.max(now ?? 0, kickoff + slot * MIN + (t.pausedMs ?? 0))
+        : kickoff + slot * MIN;
+    if (!bye) cursor = end + CHANGEOVER_MIN * MIN;
     if (!m.result && !t.startedAt) firstPending = false;
 
     let status: MatchStatus;
@@ -436,6 +472,7 @@ export function buildSchedule(state: ControlState, now?: number): ScheduledMatch
     out.push({
       ...m,
       timing: t,
+      bye,
       plannedKickoff: new Date(plannedKickoff),
       estimatedKickoff: new Date(kickoff),
       estimatedEnd: new Date(end),
@@ -495,7 +532,7 @@ export function resultsCsv(state: ControlState): string {
   const rows = [["Match", "Competition", "Round", "Team A", "Team B", "Winner", "Method", "Started", "Finished"]];
   for (const m of resolveMatches(state).values()) {
     const t = state.timing[m.id] ?? {};
-    rows.push([m.id, m.competition === "R1" ? "Round 1" : m.competition, STAGE_LABEL[m.stage], teamName(state, m.teamA), teamName(state, m.teamB), teamName(state, m.winner), m.result?.method === "penalties" ? "Penalties" : m.result ? "Normal time" : "", t.startedAt ?? "", t.completedAt ?? ""]);
+    rows.push([m.id, m.competition === "R1" ? "Round 1" : m.competition, STAGE_LABEL[m.stage], teamName(state, m.teamA), teamName(state, m.teamB), teamName(state, m.winner), m.result?.method === "penalties" ? "Penalties" : m.result?.method === "walkover" ? "Bye (withdrawn opponent)" : m.result ? "Normal time" : "", t.startedAt ?? "", t.completedAt ?? ""]);
   }
   rows.push([]);
   rows.push(["Team number", "Team", "Final placement", "Journey"]);

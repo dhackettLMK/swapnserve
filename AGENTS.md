@@ -27,3 +27,5 @@
 - Raffle reveals use a single preloaded cinematic video, replayed per reveal; media completion triggers the reveal, with timeout/error fallback, and reduced-motion uses a still so media availability never blocks the draw.
 - Generated reveal media uses Assets pointers in production and smaller bundled copies in local preview because the local server does not proxy the media CDN.
 - Admin contact names share a validated sms: link helper; normalise Irish local numbers and leave missing numbers unlinked so messaging uses the saved recipient without automatic sends.
+- Control Centre teams named "n/a" (any variant) are withdrawals: the engine resolves their fixtures as walkover byes that use no pitch time, and draws/raffles reject orders where two meet in Round 1 or the Plate Round of 16, so progression never stalls.
+- Control Centre schedule uses a 1-minute changeover and adds a 2-minute half-time to final slots (not the playing clock), so the running order reads 15:00 to 15:06, 15:07 to 15:13.

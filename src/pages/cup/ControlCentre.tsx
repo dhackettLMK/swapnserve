@@ -216,7 +216,7 @@ function Live({ state, update, schedule, admin, now }: { state: ControlState; up
             <div>
               <p className="text-xs font-bold uppercase text-accent">{m.status === "In progress" ? "Current match" : m.result ? "Completed" : "Next up"} · {m.id}</p>
               <h2 className="font-section text-3xl font-bold uppercase text-primary-foreground">{compLabel(m)}</h2>
-              <p className="text-sm text-primary-foreground/60">{m.durationMin}-minute match · {paceLabel(m.plannedKickoff, m.estimatedKickoff)}</p>
+              <p className="text-sm text-primary-foreground/60">{m.durationMin}-minute match{m.stage === "F" ? " + 2-minute half-time" : ""} · {paceLabel(m.plannedKickoff, m.estimatedKickoff)}</p>
               <div className="mt-3 text-primary-foreground"><MatchTimes match={m} /></div>
             </div>
             <p className={cn("font-section text-6xl font-bold tabular-nums md:text-8xl", remainingMs(m, m.timing, now) < 0 ? "text-destructive" : "text-primary-foreground")} aria-label="Time remaining">

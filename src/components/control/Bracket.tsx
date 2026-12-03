@@ -28,7 +28,7 @@ export function MatchCard({ state, m }: { state: ControlState; m: ResolvedMatch 
     <div className={cn("overflow-hidden rounded-md border bg-white/[0.04]", m.stage === "F" ? "border-[hsl(var(--note-gold))]" : "border-white/10")}>
       <div className="flex justify-between border-b border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-wider text-white/50">
         <span>{m.id}</span>
-        <span>{m.result ? (m.result.method === "penalties" ? "Pens" : "FT") : m.teamA != null && m.teamB != null ? "Ready" : "Awaiting"}</span>
+        <span>{m.result ? (m.result.method === "penalties" ? "Pens" : m.result.method === "walkover" ? "Bye" : "FT") : m.teamA != null && m.teamB != null ? "Ready" : "Awaiting"}</span>
       </div>
       <Slot state={state} team={m.teamA} match={m} fallback={`Awaiting ${sourceLabel(m.a).toLowerCase()}`} />
       <div className="h-px bg-white/5" />

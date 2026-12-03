@@ -1,4 +1,4 @@
-import { TEAM_COUNT, drawProblems, generateDraw, hasActivity, type ControlState } from "./engine";
+import { TEAM_COUNT, drawProblems, generateDraw, hasActivity, withdrawnClash, type ControlState } from "./engine";
 
 /** Unbiased Fisher-Yates draw using rejection-sampled browser randomness. */
 export function randomOrder(): number[] {
@@ -14,11 +14,19 @@ export function randomOrder(): number[] {
   return order;
 }
 
-export function beginRaffle(state: ControlState, order = randomOrder()): ControlState {
+/** Random order that keeps withdrawn teams apart (falls back if too many withdrew). */
+export function safeOrder(state: ControlState, random = randomOrder): number[] {
+  let order = random();
+  for (let tries = 0; tries < 5000 && withdrawnClash(state, order); tries++) order = random();
+  return order;
+}
+
+export function beginRaffle(state: ControlState, order = safeOrder(state)): ControlState {
   if (hasActivity(state)) throw new Error("Matches have started. The draw cannot change.");
   const problems = drawProblems(state);
   if (problems.length) throw new Error(problems[0]);
   if (order.length !== TEAM_COUNT || new Set(order).size !== TEAM_COUNT || order.some((n) => !Number.isInteger(n) || n < 1 || n > TEAM_COUNT)) throw new Error("The raffle must include every team exactly once.");
+  if (withdrawnClash(state, order)) throw new Error("Two withdrawn (n/a) teams would play each other.");
   return { ...state, drawLocked: false, drawGeneratedAt: undefined, drawOrder: [...order], raffleRevealed: 0 };
 }
 
