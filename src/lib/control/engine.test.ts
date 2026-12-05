@@ -152,3 +152,21 @@ describe("withdrawn teams", () => {
     expect(sch[1].plannedKickoff.toTimeString().slice(0, 5)).toBe("15:00");
   });
 });
+
+describe("organiser re-pairing", () => {
+  it("re-pairs a Plate tie from chosen feeders", () => {
+    const s = drawn();
+    for (let i = 1; i <= 16; i++) s.results[`R1-${String(i).padStart(2, "0")}`] = { winner: 2 * i - 1, method: "normal", recordedAt: "" };
+    s.sourceOverrides = { "P-R16-01": { b: { kind: "loser", match: "R1-02" } } };
+    const r = resolveMatches(s).get("P-R16-01")!;
+    expect([r.teamA, r.teamB]).toEqual([2, 4]);
+  });
+  it("two withdrawn places carry a withdrawn place forward so later rounds still give a bye", () => {
+    const s = drawn();
+    for (let i = 1; i <= 16; i++) s.results[`R1-${String(i).padStart(2, "0")}`] = { winner: 2 * i - 1, method: "normal", recordedAt: "" };
+    s.teams[1].withdrawn = true; s.teams[17].withdrawn = true; // losers of R1-01 and R1-09
+    const p = resolveMatches(s).get("P-R16-01")!;
+    expect(p.result?.method).toBe("walkover");
+    expect(p.winner).toBe(2);
+  });
+});

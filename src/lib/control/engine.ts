@@ -30,6 +30,8 @@ export interface TeamEntry {
   registrationId?: string;
   /** Organiser approved a name that matches another entry. */
   duplicateApproved?: boolean;
+  /** Pulled out after the draw: keeps their name and past results, gives future opponents a bye. */
+  withdrawn?: boolean;
 }
 
 export interface MatchResult {
@@ -64,6 +66,8 @@ export interface ControlState {
   results: Record<string, MatchResult>;
   timing: Record<string, MatchTiming>;
   history: HistoryEntry[];
+  /** Organiser re-pairings: replaces a fixture's feeder sources without moving teams by hand. */
+  sourceOverrides?: Record<string, { a?: Source; b?: Source }>;
 }
 
 export const TEAM_COUNT = 32;
@@ -76,7 +80,7 @@ export const slotMin = (d: MatchDef) => d.durationMin + (d.stage === "F" ? FINAL
 /** Withdrawn places are entered as "n/a" (or variants like "n/aa", "N/A"). */
 export const isWithdrawnName = (name: string) => /^\s*n\s*\/?\s*a+\s*$/i.test(name);
 export const isWithdrawn = (state: ControlState, n: number | null) =>
-  n != null && isWithdrawnName(state.teams[n - 1]?.name ?? "");
+  n != null && (!!state.teams[n - 1]?.withdrawn || isWithdrawnName(state.teams[n - 1]?.name ?? ""));
 export const STAGE_DURATION: Record<Stage, number> = { R1: 6, R16: 8, QF: 8, SF: 8, F: 12 };
 export const STAGE_LABEL: Record<Stage, string> = {
   R1: "Round 1",
@@ -271,13 +275,16 @@ export function resolveMatches(state: ControlState): Map<string, ResolvedMatch> 
   };
   // Defs are not topologically sorted by array order alone? They are: feeders always come earlier.
   for (const d of MATCHES) {
-    const teamA = slot(d.a);
-    const teamB = slot(d.b);
+    const o = state.sourceOverrides?.[d.id];
+    const teamA = slot(o?.a ?? d.a);
+    const teamB = slot(o?.b ?? d.b);
     let res = state.results[d.id];
     // A withdrawn team gives its opponent a bye: the real team advances automatically.
     if (!res && teamA != null && teamB != null) {
       const wa = isWithdrawn(state, teamA), wb = isWithdrawn(state, teamB);
       if (wa !== wb) res = { winner: wa ? teamB : teamA, method: "walkover", recordedAt: "" };
+      // Two withdrawn places: a withdrawn place carries on so the next round still resolves as a bye.
+      else if (wa && wb) res = { winner: teamA, method: "walkover", recordedAt: "" };
     }
     const valid = res && teamA != null && teamB != null && (res.winner === teamA || res.winner === teamB);
     out.set(d.id, {
