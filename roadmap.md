@@ -47,6 +47,7 @@
 - [x] Find and import confidently identified public photos for the Thirty Under Thirty honourees; leave uncertain matches blank (10 portraits imported)
 
 ## Tournament Control Centre
+- [x] Restart the Live Match Centre at the first playable fixture without changing the draw; separate automatic byes from the played-match counter and verify the first game is ready.
 - [x] Reveal complete two-team match-ups with both named squads over the existing cinematic film; verified 16 reveals, saved progress, fixture review and mobile framing with isolated writes without changing the live draw.
 - [x] Replace rejected flat artwork with a photorealistic cinematic film; verified moving footage, repeat reveals, real named squads, reload, mobile framing, reduced-motion changes and cancelling mid-reveal with isolated writes.
 - [x] Replace angular pack graphics with fluid ribbons, fireworks, balloons and diagonal galloping horses; verified repeated reveals, named squads, mobile celebration, reload and reduced motion with isolated writes.

@@ -170,7 +170,9 @@ function Live({ state, update, schedule, admin, now }: { state: ControlState; up
   const [lastOutcome, setLastOutcome] = useState<string | null>(null);
   const m = schedule.find((x) => x.id === selected) ?? current;
   const following = m ? schedule.find((x) => x.id !== m.id && !x.result && x.estimatedKickoff >= m.estimatedKickoff && x.status !== "In progress") : undefined;
-  const done = schedule.filter((x) => x.result).length;
+  const byes = schedule.filter((x) => x.bye).length;
+  const played = schedule.filter((x) => x.result && !x.bye).length;
+  const playable = schedule.length - byes;
   const finish = schedule[schedule.length - 1].estimatedEnd;
   const teamsKnown = m && m.teamA != null && m.teamB != null;
 
@@ -196,11 +198,12 @@ function Live({ state, update, schedule, admin, now }: { state: ControlState; up
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {[
           ["Time now", time(new Date(now))],
-          ["Completed", `${done}/46`],
-          ["Remaining", String(46 - done)],
+          ["Played", `${played}/${playable}`],
+          ["Byes", String(byes)],
+          ["Remaining", String(playable - played)],
           ["Est. finish", time(finish)],
           ["Delay", `${current?.delayedMin ?? 0} min`],
         ].map(([k, v]) => (
