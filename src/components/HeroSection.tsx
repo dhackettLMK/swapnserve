@@ -2,11 +2,9 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Recycle, Heart, Users, Leaf } from "lucide-react";
-import CupButtonBrand from "@/components/cup/CupButtonBrand";
 import heroBg from "@/assets/hero-community.jpg";
 import heroBgSmall from "@/assets/hero-community-sm.jpg";
 import { MISSION_SUMMARY } from "@/content/mission";
-import OfficialStatement from "@/components/OfficialStatement";
 
 const chips = [
   { label: "Youth-led, Limerick-born", icon: Users },
@@ -17,7 +15,6 @@ const chips = [
 
 const HeroSection = () => {
   return (
-    <>
     <section className="relative min-h-[640px] overflow-hidden md:min-h-[720px]">
       <div className="absolute inset-0 bg-primary">
         <img
@@ -65,10 +62,6 @@ const HeroSection = () => {
             {MISSION_SUMMARY}
           </motion.p>
 
-          <Button asChild variant="link" className="mb-6 h-auto whitespace-normal p-0 text-left text-primary-foreground underline underline-offset-4 hover:text-primary-foreground/80">
-            <a href="#official-statement">Read our official statement</a>
-          </Button>
-
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -76,10 +69,7 @@ const HeroSection = () => {
             className="mb-5 flex flex-col gap-3 sm:flex-row"
           >
             <Button variant="cta" size="lg" asChild className="min-w-[220px] rounded-lg">
-              <Link to="/cup" aria-label="Explore the completed Swap'n'Serve Cup">
-                <CupButtonBrand wordmarkClass="h-5" cupClass="h-7" />
-                <span className="text-xs">2026 archive</span>
-              </Link>
+              <Link to="/mission">Read our mission statement</Link>
             </Button>
             <Button
               variant="ghost"
@@ -118,8 +108,6 @@ const HeroSection = () => {
         </div>
       </div>
     </section>
-    <OfficialStatement />
-    </>
   );
 };
 

@@ -12,6 +12,7 @@ import CupTournament from "./pages/cup/CupTournament.tsx";
 import CupFormat from "./pages/cup/CupFormat.tsx";
 import PageViewTracker from "./components/PageViewTracker";
 import Volunteer from "./pages/Volunteer";
+import Mission from "./pages/Mission";
 import VolunteerPropose from "./pages/VolunteerPropose";
 import PressHome from "./pages/press/PressHome";
 import PressPerson from "./pages/press/PressPerson";
@@ -32,6 +33,7 @@ const App = () => (
         <PageViewTracker />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/mission" element={<Mission />} />
           <Route path="/volunteer" element={<Volunteer />} />
           <Route path="/volunteer/propose" element={<VolunteerPropose />} />
           <Route path="/cup" element={<CupHome />} />

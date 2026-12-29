@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import CupButtonBrand from "@/components/cup/CupButtonBrand";
 import { Button } from "@/components/ui/button";
 import wordmark from "@/assets/swapnserve-wordmark-cup.png";
 
@@ -74,13 +73,6 @@ const SiteHeader = () => {
                 </a>
               );
             })}
-            <Link
-              to="/cup"
-              aria-label="Explore the Cup archive"
-              className="ml-3 inline-flex items-center rounded-full bg-secondary px-4 py-2 ring-1 ring-accent/70 shadow-sm transition-transform hover:scale-[1.02]"
-            >
-              <CupButtonBrand wordmarkClass="h-3" cupClass="h-4" />
-            </Link>
           </nav>
 
           <Button variant="ghost" size="icon"
@@ -132,14 +124,6 @@ const SiteHeader = () => {
                     </Link>
                   )
                 )}
-                <Link
-                  to="/cup"
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Explore the Cup archive"
-                  className="mt-3 flex items-center justify-center rounded-xl bg-secondary px-3 py-3 ring-1 ring-accent/70"
-                >
-                  <CupButtonBrand wordmarkClass="h-3.5" cupClass="h-4" />
-                </Link>
               </div>
             </motion.nav>
           )}
