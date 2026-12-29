@@ -1,20 +1,7 @@
 import { motion } from "framer-motion";
-import { ArrowLeftRight, ArrowRight, Code, Shirt, Terminal, Trophy } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Code, Shirt, Terminal } from "lucide-react";
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import cupSpray from "@/assets/cup-spraypaint.webp";
-import cupWordmark from "@/assets/swapnserve-wordmark-cup.png";
 import wordmarkClean from "@/assets/swapnserve-wordmark-clean.png";
-
-import Banknote from "@/components/cup/Banknote";
-import { CUP_WINNERS } from "@/content";
-
-const PRIZES = [
-  { amount: "1,000", label: "Cup winners", serial: "SNS No. 0417", winner: CUP_WINNERS.cup },
-  { amount: "300", label: "Plate winners", serial: "SNS No. 0628", winner: CUP_WINNERS.plate },
-  { amount: "100", label: "Player of the tournament", serial: "SNS No. 0193", winner: CUP_WINNERS.player },
-];
 
 
 const MatrixRain = () => {
@@ -104,7 +91,7 @@ const HackathonCard = () => (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" style={{ backgroundImage: "repeating-linear-gradient(0deg, hsl(var(--accent) / 0.08) 0px, hsl(var(--accent) / 0.08) 1px, transparent 1px, transparent 3px)" }} />
     {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "bottom-3 left-3 border-b border-l", "bottom-3 right-3 border-b border-r"].map((c) => <div key={c} aria-hidden="true" className={`absolute h-3 w-3 border-accent/60 ${c}`} />)}
     <div className="relative">
-      <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 02</span></div>
+      <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 01</span></div>
       <h3 className="mb-2 text-xl font-semibold transition-all group-hover:[text-shadow:_2px_0_0_hsl(var(--accent)/0.8),_-2px_0_0_hsl(var(--primary)/0.8)] md:text-2xl">Swap'n'Serve Hackathon</h3>
       <div className="mb-4 flex items-center font-mono text-[12px] text-accent/90"><Terminal size={12} className="mr-1.5" /><span className="opacity-70">$</span><span className="ml-1.5">status --coming-soon</span><Cursor /></div>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Teams build digital solutions to real problems facing Limerick, then pitch to a panel of judges for a cash prize. The aim is to bring the concept of a computer science hackathon into a more mainstream view and include a range of sectors such as Marketing , Finance &amp; Engineering students &amp; graduates into the space to solve these problems , compete and collaborate. Hopefully this may spark new start-ups, Employers will be present reviewing the talent and if suitable will be offering opportunities such as Internships, Placements &amp; Grants. Ultimately these teams will be competing for major cash prizes or valuable items like laptop's.</p>
@@ -324,7 +311,7 @@ const SwapCard = () => (
     <motion.div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-30" style={{ background: "radial-gradient(circle, hsl(var(--accent) / 0.45), transparent 70%)" }} animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} />
     <motion.div aria-hidden="true" className="pointer-events-none absolute top-0 h-full w-[40%] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--accent) / 0.25), transparent)" }} animate={{ left: ["-40%", "100%"] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", repeatDelay: 2 }} />
     <div className="relative flex h-full flex-col">
-      <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Shirt size={16} className="text-accent" /> 03</span>
+      <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Shirt size={16} className="text-accent" /> 02</span>
         <span className="flex items-center gap-2 uppercase tracking-[0.16em] text-accent"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent" /></span>Coming Soon</span></div>
       <h3 className="mb-3 text-xl font-semibold md:text-2xl">Swap'N'Serve 3 &amp; Fashion Show</h3>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Our flagship clothing redistribution event. Quality donated clothing, sorted by volunteers and offered at €1 per item or free where appropriate. No sign-up, no means testing. Every leftover piece is shared with local charities.<br /><br />We aim to deliver a new cool side project under this event&nbsp; by which as means of promotion we will use all of our donations as stock to facilitate a local fashion show, fully made out of donated second hand clothing.<br /><br />There will be lots of different opportunities for volunteers to make this come to life!</p>
@@ -347,45 +334,6 @@ export default function ProgrammesSection() {
           <p className="max-w-lg text-base leading-relaxed text-muted-foreground">One umbrella, a shared purpose. Our programmes give overlooked talent opportunities, resources and a stage, bringing community support, creativity and enterprise together to build lasting change in Limerick.</p>
         </div>
         <div className="flex flex-col gap-8">
-          <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex min-w-0 flex-col rounded-xl bg-primary p-6 text-primary-foreground md:p-10">
-            <div className="mb-10 flex items-center justify-between border-b border-primary-foreground/20 pb-4 text-xs font-semibold">
-              <span className="flex items-center gap-2"><Trophy size={16} /> 01 / Community football</span>
-              <span className="text-accent">2026 · Event complete</span>
-            </div>
-            <h3 className="sr-only">Swap'n'Serve Cup</h3>
-            <div className="mb-8 w-fit">
-              <img src={cupWordmark} alt="Swap'n'Serve" className="h-auto w-64 max-w-full" />
-              <img src={cupSpray} alt="Cup" className="ml-auto h-16 w-auto" />
-            </div>
-            <p className="mb-5 max-w-3xl text-lg leading-relaxed text-primary-foreground/90">The 2026 Swap'n'Serve Cup has finished. Thank you to the players, volunteers and supporters who came together for a day of community football in Limerick.</p>
-            <div className="mb-8 border-y border-primary-foreground/20 py-6">
-              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-accent">The 2026 prize categories and winners</p>
-              <div className="grid gap-4 sm:grid-cols-3">
-                {PRIZES.map((prize) => (
-                  <div key={prize.label} className="flex min-w-0 flex-col items-center text-center">
-                    <Banknote value={prize.amount} label={prize.label} serial={prize.serial} />
-                    <p className="mt-3 text-sm font-semibold text-primary-foreground">{prize.winner}</p>
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-primary-foreground/55">2026 winners</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-auto flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
-              <div className="min-w-0">
-                <p className="mb-6 text-sm text-primary-foreground/75">5 December 2026 · Summerville Rovers FC Astro</p>
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild variant="secondary" size="lg"><Link to="/cup">Explore the Cup archive <ArrowRight /></Link></Button>
-                  <Button asChild variant="ghost" size="lg" className="border border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><Link to="/press/cup">The event story <ArrowRight /></Link></Button>
-                </div>
-                <Link to="/cup/format" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground/80 hover:text-primary-foreground">View the format guide <ArrowRight size={15} /></Link>
-              </div>
-              <div className="min-w-0 text-right">
-                <p className="font-cup-display text-5xl font-bold uppercase leading-none tracking-tight text-primary-foreground md:text-6xl">2026 <span className="text-accent">Cup</span></p>
-                <p className="mt-3 text-xs text-primary-foreground/70">5-a-side · 2 subs · rolling subs</p>
-              </div>
-            </div>
-          </motion.article>
           <div className="grid min-w-0 gap-6 md:grid-cols-2">
             <HackathonCard />
             <SwapCard />

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Newspaper, ExternalLink, Calendar, MapPin, Users, Lightbulb, Award, Mic, X } from "lucide-react";
 import teamPhoto from "@/assets/team-photo.jpg";
 import speakingPhoto from "@/assets/speaking-photo.jpg";
+import CupCompletedCard from "@/components/cup/CupCompletedCard";
 
 type TimelineEvent = {
   date: string;
@@ -374,6 +375,13 @@ const TimelineSection = () => {
                 </div>
               );
             })}
+            <CurveConnector fromRight={false} />
+            <div className="md:hidden flex justify-center py-4" aria-hidden="true">
+              <div className="h-8 w-px bg-primary/20" />
+            </div>
+            <div aria-label="Completed projects">
+              <CupCompletedCard />
+            </div>
           </div>
         </div>
       </section>
