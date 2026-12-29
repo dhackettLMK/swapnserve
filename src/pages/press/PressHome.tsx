@@ -208,11 +208,11 @@ const PressHome = () => {
         </div>
       </section>
 
-      {/* Coming up */}
+      {/* Completed event */}
       <section className="border-b border-border">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <motion.div {...fadeUp}>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Coming up</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">2026 event archive</p>
             <div className="mt-4 rounded-2xl border border-border bg-card p-6 md:p-10">
               <h2 className="font-press-serif text-3xl font-semibold tracking-tight md:text-4xl">
                 {CUP_EVENT.name}
@@ -246,7 +246,7 @@ const PressHome = () => {
                 </Link>
                 <CopyButton
                   label="Copy event summary"
-                  text={`${CUP_EVENT.name}: ${CUP_EVENT.what}. ${CUP_EVENT.date}, ${CUP_EVENT.where}. Prizes: ${CUP_EVENT.prizes}. Enter a team: ${CUP_EVENT.enter}. ${CUP_EVENT.media}.`}
+                  text={`${CUP_EVENT.name} is complete. Held on ${CUP_EVENT.date} at ${CUP_EVENT.where}. Thank you to every player, volunteer and supporter.`}
                 />
               </div>
             </div>

@@ -207,7 +207,7 @@ const CupFormat = () => {
               Tournament format
             </h1>
             <p className="mt-3 font-cup-body text-base text-primary-foreground/75 md:text-lg">
-              Thirty-two teams. One pitch. Two trophies. Here is exactly how the day runs.
+              2026 event complete. This is the original format guide, not the final draw or results.
             </p>
           </div>
 
@@ -416,7 +416,7 @@ const CupFormat = () => {
           </h2>
           <p className="mt-3 max-w-xl font-cup-body text-primary-foreground/70">
             Knockout matches are 8 minutes, with both finals played over 10 minutes. Tap any match to
-            highlight it. Team names and scores below are examples until the draw is made.
+            highlight it. Team names and scores below are illustrative examples, not recorded results.
           </p>
 
           <div className="mt-10 space-y-12">

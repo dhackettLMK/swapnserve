@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Slider } from "@/components/ui/slider";
 import CupLayout from "@/components/cup/CupLayout";
+import CupRecap from "@/components/cup/CupRecap";
 import { KitDot, StatusBadge, ConfigNotice } from "@/components/cup/CupUi";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { cupApi, type CheckoutInput } from "@/lib/cupApi";
@@ -1069,12 +1070,12 @@ const CupHome = () => {
     if (entryPaid) return <PaymentReturn />;
     if (inviteToken) return <JoinTeam inviteToken={inviteToken} />;
     if (manageToken) return <ManageTeam manageToken={manageToken} />;
-    return <CreateTeam />;
+    return <CupRecap />;
   }, [inviteToken, manageToken, entryPaid]);
 
   return (
     <CupLayout>
-      <div className={manageToken || inviteToken || entryPaid ? "container py-10 md:py-14" : ""}>{isSupabaseConfigured ? view : <ConfigNotice />}</div>
+      <div className={manageToken || inviteToken || entryPaid ? "container py-10 md:py-14" : ""}>{!manageToken && !inviteToken && !entryPaid ? view : isSupabaseConfigured ? view : <ConfigNotice />}</div>
     </CupLayout>
   );
 };

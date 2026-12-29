@@ -29,7 +29,7 @@ const CupLayout = ({ children }: { children: React.ReactNode }) => {
               to="/cup"
               className="rounded-full px-2.5 py-2 transition-colors hover:bg-primary-foreground/10 sm:px-3"
             >
-              Register
+              Overview
             </Link>
             <Link
               to="/cup/format"
@@ -41,7 +41,7 @@ const CupLayout = ({ children }: { children: React.ReactNode }) => {
               to="/cup/tournament"
               className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 transition-colors hover:bg-primary-foreground/10 sm:px-3"
             >
-              <Trophy size={15} className="shrink-0 text-accent" /> Tournament
+              <Trophy size={15} className="shrink-0 text-accent" /> Archive
             </Link>
           </nav>
         </div>

@@ -75,8 +75,8 @@ const SiteHeader = () => {
               );
             })}
             <Link
-              to="/cup?src=header"
-              aria-label="Sign Up to the Cup"
+              to="/cup"
+              aria-label="Explore the Cup archive"
               className="ml-3 inline-flex items-center rounded-full bg-secondary px-4 py-2 ring-1 ring-accent/70 shadow-sm transition-transform hover:scale-[1.02]"
             >
               <CupButtonBrand wordmarkClass="h-3" cupClass="h-4" />
@@ -133,9 +133,9 @@ const SiteHeader = () => {
                   )
                 )}
                 <Link
-                  to="/cup?src=header-mobile"
+                  to="/cup"
                   onClick={() => setMobileOpen(false)}
-                  aria-label="Sign Up to the Swap'n'Serve Cup"
+                  aria-label="Explore the Cup archive"
                   className="mt-3 flex items-center justify-center rounded-xl bg-secondary px-3 py-3 ring-1 ring-accent/70"
                 >
                   <CupButtonBrand wordmarkClass="h-3.5" cupClass="h-4" />

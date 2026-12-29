@@ -5,6 +5,7 @@ import CopyButton from "@/components/press/CopyButton";
 import {
   ASSET_CREDIT,
   BOILERPLATE,
+  CONTACT,
   CUP_EVENT,
   KEY_FACTS,
   ONE_LINER,
@@ -101,9 +102,9 @@ const PressKit = () => (
           <li><strong>What:</strong> {CUP_EVENT.what}</li>
           <li><strong>When:</strong> {CUP_EVENT.date}</li>
           <li><strong>Where:</strong> {CUP_EVENT.where}</li>
-          <li><strong>Enter a team:</strong> {CUP_EVENT.enter}</li>
+          <li><strong>Status:</strong> The 2026 Cup is complete. Registration is no longer promoted for this event.</li>
           <li><strong>Prizes:</strong> {CUP_EVENT.prizes}</li>
-          <li><strong>Media:</strong> {CUP_EVENT.media}</li>
+          <li><strong>Media:</strong> Contact {CONTACT.email} for information about the completed event.</li>
         </ul>
       </section>
 

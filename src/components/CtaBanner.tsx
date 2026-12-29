@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import CupButtonBrand from "@/components/cup/CupButtonBrand";
 
 const CtaBanner = () => {
   return (
@@ -28,11 +27,10 @@ const CtaBanner = () => {
             className="inline-block"
           >
             <Link
-              to="/cup?src=cta-banner"
-              aria-label="Sign Up to the Swap'n'Serve Cup"
-              className="inline-flex items-center gap-3 rounded-full bg-secondary px-8 py-4 shadow-sm shadow-secondary/25 transition-shadow hover:shadow-sm hover:shadow-secondary/40"
+              to="/volunteer"
+              className="inline-flex items-center gap-3 rounded-full bg-secondary px-8 py-4 text-primary-foreground shadow-sm shadow-secondary/25 transition-shadow hover:shadow-sm hover:shadow-secondary/40"
             >
-              <CupButtonBrand wordmarkClass="h-5" cupClass="h-7" />
+              Explore volunteer roles
               <ArrowRight size={20} />
             </Link>
           </motion.div>

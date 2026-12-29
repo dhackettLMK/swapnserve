@@ -1,5 +1,12 @@
 # Roadmap
 
+## Cup finished-event UI
+- [x] Replace public Cup registration promotions with an event archive and thank-you.
+- [x] Update Cup navigation, format context and press event invitations without changing payments or the saved draw.
+- [x] Check desktop and mobile pages.
+- [ ] Add confirmed winners, awaiting the organiser's answer.
+
+
 ## Registration despite 32 teams
 - [x] Keep team registration open beyond 32 without changing free-agent limits or the tournament draw.
 - [x] Deploy and verify the registration form against the live capacity response (32 teams, team registration open); all five capacity tests pass.

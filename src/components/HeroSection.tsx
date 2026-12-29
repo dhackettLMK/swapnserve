@@ -76,8 +76,9 @@ const HeroSection = () => {
             className="mb-5 flex flex-col gap-3 sm:flex-row"
           >
             <Button variant="cta" size="lg" asChild className="min-w-[220px] rounded-lg">
-              <Link to="/cup?src=hero" aria-label="Sign Up to the Swap'n'Serve Cup">
+              <Link to="/cup" aria-label="Explore the completed Swap'n'Serve Cup">
                 <CupButtonBrand wordmarkClass="h-5" cupClass="h-7" />
+                <span className="text-xs">2026 archive</span>
               </Link>
             </Button>
             <Button
