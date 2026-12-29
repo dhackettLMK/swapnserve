@@ -78,6 +78,20 @@ export const CUP_EVENT = {
   programme: ["Football", "Food", "Live music", "Poetry workshop", "Open mic"],
 };
 
+/** Confirmed by the organiser once the 2026 final was played. */
+export const CUP_WINNERS = {
+  cup: "Southside FC",
+  plate: "Polonia FC",
+  player: "Richkov Boevi",
+};
+
+/** The same three confirmed winners, in the order they are presented. */
+export const CUP_WINNER_LIST = [
+  { label: "Cup winners", name: CUP_WINNERS.cup },
+  { label: "Plate winners", name: CUP_WINNERS.plate },
+  { label: "Player of the tournament", name: CUP_WINNERS.player },
+];
+
 export type PersonCategory =
   | "Entertainers"
   | "Sport"

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CUP_WINNER_LIST } from "@/content";
 import wordmark from "@/assets/swapnserve-wordmark-cup.png";
 import cupSpray from "@/assets/cup-spraypaint.webp";
 
@@ -39,7 +40,18 @@ export default function CupRecap({ results = false }: { results?: boolean }) {
           </div>
         </div>
       </section>
-      {results && <section className="container py-12 md:py-16"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Final results</p><h2 className="mt-3 font-cup-display text-3xl">The day is complete</h2><p className="mt-4 leading-relaxed text-muted-foreground">Confirmed winners and final scores have not yet been published in this archive. The format examples are not the final draw or results.</p></div></section>}
+      <section className="container py-12 md:py-16">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Final results</p>
+        <h2 className="mt-3 font-cup-display text-3xl md:text-4xl">The 2026 winners</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {CUP_WINNER_LIST.map((winner) => (
+            <div key={winner.label} className="rounded-xl border border-border bg-card p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{winner.label}</p>
+              <p className="mt-3 font-cup-display text-2xl leading-tight text-foreground md:text-3xl">{winner.name}</p>
+            </div>
+          ))}
+        </div>
+      </section>
       <section className="container grid gap-8 py-14 md:grid-cols-2 md:py-20">
         <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Thank you, Limerick</p><h2 className="mt-3 font-cup-display text-3xl md:text-4xl">Keep the community moving.</h2></div>
         <div><p className="max-w-xl leading-relaxed text-muted-foreground">The Cup is one part of Swap'n'Serve's work for the betterment of Limerick. Discover our other programmes or lend a hand with what comes next.</p><div className="mt-6 flex flex-wrap gap-5"><Link to="/volunteer" className="inline-flex items-center gap-2 font-semibold text-primary">Explore volunteer roles <ArrowRight size={16} /></Link><Link to="/" className="inline-flex items-center gap-2 font-semibold text-primary">Back to Swap'n'Serve <ArrowRight size={16} /></Link></div></div>

@@ -9,6 +9,7 @@ import PersonCard from "@/components/press/PersonCard";
 import {
   CONTACT,
   CUP_EVENT,
+  CUP_WINNER_LIST,
   KEY_FACTS,
   ONE_LINER,
   PAST_COVERAGE,
@@ -235,6 +236,14 @@ const PressHome = () => {
                     <dd className="text-sm font-medium">{CUP_EVENT.where}</dd>
                   </div>
                 </div>
+              </dl>
+              <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+                {CUP_WINNER_LIST.map((winner) => (
+                  <div key={winner.label} className="rounded-xl border border-border bg-background p-4">
+                    <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{winner.label}</dt>
+                    <dd className="mt-1 text-sm font-semibold">{winner.name}</dd>
+                  </div>
+                ))}
               </dl>
               <p className="mt-6 text-sm font-semibold text-primary">Prizes: {CUP_EVENT.prizes}.</p>
               <div className="no-print mt-6 flex flex-wrap gap-3">

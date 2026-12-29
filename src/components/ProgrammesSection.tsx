@@ -8,11 +8,12 @@ import cupWordmark from "@/assets/swapnserve-wordmark-cup.png";
 import wordmarkClean from "@/assets/swapnserve-wordmark-clean.png";
 
 import Banknote from "@/components/cup/Banknote";
+import { CUP_WINNERS } from "@/content";
 
 const PRIZES = [
-  { amount: "1,000", label: "Cup winners", serial: "SNS No. 0417" },
-  { amount: "300", label: "Plate winners", serial: "SNS No. 0628" },
-  { amount: "100", label: "Player of the tournament", serial: "SNS No. 0193" },
+  { amount: "1,000", label: "Cup winners", serial: "SNS No. 0417", winner: CUP_WINNERS.cup },
+  { amount: "300", label: "Plate winners", serial: "SNS No. 0628", winner: CUP_WINNERS.plate },
+  { amount: "100", label: "Player of the tournament", serial: "SNS No. 0193", winner: CUP_WINNERS.player },
 ];
 
 
@@ -358,11 +359,13 @@ export default function ProgrammesSection() {
             </div>
             <p className="mb-5 max-w-3xl text-lg leading-relaxed text-primary-foreground/90">The 2026 Swap'n'Serve Cup has finished. Thank you to the players, volunteers and supporters who came together for a day of community football in Limerick.</p>
             <div className="mb-8 border-y border-primary-foreground/20 py-6">
-              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-accent">The 2026 prize categories</p>
+              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-accent">The 2026 prize categories and winners</p>
               <div className="grid gap-4 sm:grid-cols-3">
                 {PRIZES.map((prize) => (
                   <div key={prize.label} className="flex min-w-0 flex-col items-center text-center">
                     <Banknote value={prize.amount} label={prize.label} serial={prize.serial} />
+                    <p className="mt-3 text-sm font-semibold text-primary-foreground">{prize.winner}</p>
+                    <p className="text-[11px] uppercase tracking-[0.14em] text-primary-foreground/55">2026 winners</p>
                   </div>
                 ))}
               </div>

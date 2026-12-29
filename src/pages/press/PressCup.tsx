@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays, MapPin, Trophy, Users, Music, Utensils, Mic }
 import PressLayout from "@/components/press/PressLayout";
 import PressSeo from "@/components/press/PressSeo";
 import CopyButton from "@/components/press/CopyButton";
-import { CONTACT, CUP_EVENT } from "@/content";
+import { CONTACT, CUP_EVENT, CUP_WINNER_LIST, CUP_WINNERS } from "@/content";
 
 const programmeIcons = [Trophy, Utensils, Music, Mic, Mic];
 
@@ -69,6 +69,16 @@ const PressCup = () => {
           </div>
         </dl>
 
+        <h2 className="mt-12 font-press-serif text-2xl font-semibold tracking-tight md:text-3xl">The 2026 winners</h2>
+        <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+          {CUP_WINNER_LIST.map((winner) => (
+            <div key={winner.label} className="rounded-xl border border-border bg-card p-5">
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{winner.label}</dt>
+              <dd className="mt-2 text-base font-semibold">{winner.name}</dd>
+            </div>
+          ))}
+        </dl>
+
         <h2 className="mt-12 font-press-serif text-2xl font-semibold tracking-tight md:text-3xl">On the day</h2>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {CUP_EVENT.programme.map((item, i) => {
@@ -99,7 +109,7 @@ const PressCup = () => {
             </Link>
             <CopyButton
               label="Copy event details"
-              text={`${CUP_EVENT.name} is complete. Held on ${CUP_EVENT.date} at ${CUP_EVENT.where}. Thank you to every player, volunteer and supporter. Media enquiries: ${CONTACT.email}.`}
+              text={`${CUP_EVENT.name} is complete. Held on ${CUP_EVENT.date} at ${CUP_EVENT.where}. Cup winners: ${CUP_WINNERS.cup}. Plate winners: ${CUP_WINNERS.plate}. Player of the tournament: ${CUP_WINNERS.player}. Media enquiries: ${CONTACT.email}.`}
             />
           </div>
         </div>

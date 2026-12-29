@@ -4,7 +4,7 @@
 - [x] Replace public Cup registration promotions with an event archive and thank-you.
 - [x] Update Cup navigation, format context and press event invitations without changing payments or the saved draw.
 - [x] Check desktop and mobile pages.
-- [ ] Add confirmed winners, awaiting the organiser's answer.
+- [x] Add confirmed winners: Cup Southside FC, Plate Polonia FC, Player of the Tournament Richkov Boevi.
 
 
 ## Registration despite 32 teams
