@@ -331,13 +331,13 @@ const SwapCard = () => (
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Shirt size={16} className="text-accent" /> 02</span>
         <span className="flex items-center gap-2 uppercase tracking-[0.16em] text-accent"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent" /></span>Coming Soon</span></div>
       <h3 className="sr-only">Swap'N'Serve 3 &amp; Fashion Show</h3>
-      <div className="mb-4 rounded-xl border border-primary-foreground/10 bg-background px-4 py-4 md:px-6 md:py-5">
+      <div className="mb-5 w-fit rounded-lg border border-primary-foreground/10 bg-background px-3 py-2.5">
         <img
           src={fashionShowLogo}
           srcSet={`${fashionShowLogoSmall} 758w, ${fashionShowLogo} 1516w`}
-          sizes="(min-width: 768px) 44vw, 88vw"
+          sizes="256px"
           alt="Swap'N'Serve 3 and Fashion Show"
-          className="mx-auto h-auto w-full"
+          className="h-auto w-56 max-w-full sm:w-64"
           loading="lazy"
           decoding="async"
           width={1516}
