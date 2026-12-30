@@ -29,7 +29,7 @@ const HeroSection = () => {
           width={1264}
           height={810}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 via-primary/65 to-secondary/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/25 via-primary/35 to-secondary/80" />
       </div>
 
       <div className="container relative z-10 flex min-h-[640px] items-end pt-28 pb-8 md:min-h-[720px] md:pt-40 md:pb-20">
