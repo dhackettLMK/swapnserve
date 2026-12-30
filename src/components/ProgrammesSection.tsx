@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeftRight, Code, Shirt, Terminal } from "lucide-react";
+import { ArrowLeftRight, Code, Shirt } from "lucide-react";
 import { useMemo } from "react";
 import hackathonLogo from "@/assets/swapnserve-hackathon-logo.png";
 import fashionShowLogo from "@/assets/fashion-show-logo-light.png";
@@ -28,8 +28,14 @@ const MatrixRain = () => {
   );
 };
 
-const Cursor = () => (
-  <motion.span aria-hidden="true" className="ml-1 inline-block h-[14px] w-[7px] bg-accent align-middle" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} />
+const ComingSoon = () => (
+  <span className="flex items-center gap-2 uppercase tracking-[0.16em] text-accent">
+    <span aria-hidden="true" className="relative flex h-2 w-2">
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+    </span>
+    Coming Soon
+  </span>
 );
 
 const HackathonCard = () => (
@@ -38,7 +44,7 @@ const HackathonCard = () => (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" style={{ backgroundImage: "repeating-linear-gradient(0deg, hsl(var(--accent) / 0.08) 0px, hsl(var(--accent) / 0.08) 1px, transparent 1px, transparent 3px)" }} />
     {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "bottom-3 left-3 border-b border-l", "bottom-3 right-3 border-b border-r"].map((c) => <div key={c} aria-hidden="true" className={`absolute h-3 w-3 border-accent/60 ${c}`} />)}
     <div className="relative">
-      <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 01</span></div>
+      <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Code size={16} className="text-accent" /> 01</span><ComingSoon /></div>
       <h3 className="sr-only">Swap'n'Serve Hackathon</h3>
       <div className="mb-6 h-40 border-b border-primary-foreground/15">
       <div className="hackathon-logo-depth relative -top-14 w-56 max-w-full sm:w-64">
@@ -63,7 +69,6 @@ const HackathonCard = () => (
       />
       </div>
       </div>
-      <div className="mb-4 flex items-center font-mono text-[12px] text-accent/90"><Terminal size={12} className="mr-1.5" /><span className="opacity-70">$</span><span className="ml-1.5">status --coming-soon</span><Cursor /></div>
       <p className="hackathon-description text-base leading-relaxed text-primary-foreground">Teams build digital solutions to real problems, then pitch to a panel of judges for a cash prize. The aim is to bring the concept of a computer science hackathon into a more mainstream view and include a range of sectors such as Marketing , Finance &amp; Engineering students &amp; graduates into the space to solve these problems , compete and collaborate. Hopefully this may spark new start-ups, Employers will be present reviewing the talent and if suitable will be offering opportunities such as Internships, Placements &amp; Grants. Ultimately these teams will be competing for major cash prizes or valuable items like laptop's.</p>
     </div>
   </motion.article>
@@ -131,7 +136,7 @@ const SwapCard = () => (
     <motion.div aria-hidden="true" className="pointer-events-none absolute top-0 h-full w-[40%] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--accent) / 0.25), transparent)" }} animate={{ left: ["-40%", "100%"] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", repeatDelay: 2 }} />
     <div className="relative flex h-full flex-col">
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Shirt size={16} className="text-accent" /> 02</span>
-        <span className="flex items-center gap-2 uppercase tracking-[0.16em] text-accent"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent" /></span>Coming Soon</span></div>
+        <ComingSoon /></div>
       <h3 className="sr-only">Swap'N'Serve 3 &amp; Fashion Show</h3>
       <div className="mb-6 h-40 border-b border-primary-foreground/15">
       <img
