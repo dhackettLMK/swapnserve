@@ -171,7 +171,7 @@ export default function ProgrammesSection() {
             <SwapCard />
           </div>
           <section aria-labelledby="fitness-heading" className="programme-card-depth grid min-w-0 items-center gap-8 overflow-hidden rounded-xl border border-primary-foreground/10 bg-primary p-6 text-primary-foreground md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:p-8">
-            <div className="hackathon-logo-stage flex min-w-0 items-center justify-center rounded-lg border border-primary-foreground/20 px-5 py-2 md:py-6">
+            <div className="flex min-w-0 items-center justify-center px-5 py-2 md:py-6">
               <img src={fitnessLogo.url} alt="Swap'N'Serve Fitness" width={1920} height={1920} loading="lazy" decoding="async" className="fitness-logo-depth h-auto w-64 max-w-full md:w-80" />
             </div>
             <div className="max-w-xl">
