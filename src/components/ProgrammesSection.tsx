@@ -156,10 +156,10 @@ export default function ProgrammesSection() {
       <div className="container">
         <div className="mb-10 grid gap-5 border-b border-border pb-8 md:grid-cols-[1.2fr_1fr] md:items-end">
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase text-primary">Our programmes</p>
-            <h2 className="max-w-xl font-section text-3xl font-semibold leading-tight md:text-4xl">Built for the betterment of Limerick</h2>
+            <p className="mb-3 text-xs font-semibold uppercase text-primary">Looking ahead</p>
+            <h2 className="max-w-xl font-section text-3xl font-semibold leading-tight md:text-4xl">Our plans for 2027</h2>
           </div>
-          <p className="max-w-lg text-base leading-relaxed text-muted-foreground">One umbrella, a shared purpose. Our programmes give overlooked talent opportunities, resources and a stage, bringing community support, creativity and enterprise together to build lasting change in Limerick.</p>
+          <p className="max-w-lg text-base leading-relaxed text-muted-foreground">Two projects, one shared purpose. In 2027, we're planning a Hackathon and Swap'N'Serve 3 &amp; Fashion Show, bringing Limerick's talent, creativity and community together.</p>
         </div>
         <div className="flex flex-col gap-8">
           <div className="grid min-w-0 gap-6 md:grid-cols-2 md:items-start">
