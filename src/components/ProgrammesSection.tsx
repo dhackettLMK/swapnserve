@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { ArrowLeftRight, ArrowRight, Code, Shirt, Terminal } from "lucide-react";
 import { useMemo } from "react";
 import wordmarkClean from "@/assets/swapnserve-wordmark-clean.png";
+import hackathonLogo from "@/assets/hackathon-logo.png";
+import hackathonLogoSmall from "@/assets/hackathon-logo-sm.png";
 
 
 const MatrixRain = () => {
@@ -92,7 +94,20 @@ const HackathonCard = () => (
     {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "bottom-3 left-3 border-b border-l", "bottom-3 right-3 border-b border-r"].map((c) => <div key={c} aria-hidden="true" className={`absolute h-3 w-3 border-accent/60 ${c}`} />)}
     <div className="relative">
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 01</span></div>
-      <h3 className="mb-2 text-xl font-semibold transition-all group-hover:[text-shadow:_2px_0_0_hsl(var(--accent)/0.8),_-2px_0_0_hsl(var(--primary)/0.8)] md:text-2xl">Swap'n'Serve Hackathon</h3>
+      <h3 className="sr-only">Swap'n'Serve Hackathon</h3>
+      <div className="mb-4 rounded-xl border border-primary-foreground/10 bg-background px-4 py-4 md:px-6 md:py-5">
+        <img
+          src={hackathonLogo}
+          srcSet={`${hackathonLogoSmall} 470w, ${hackathonLogo} 941w`}
+          sizes="(min-width: 768px) 44vw, 88vw"
+          alt="Swap'n'Serve Hackathon"
+          className="mx-auto h-auto w-full max-w-[420px]"
+          loading="lazy"
+          decoding="async"
+          width={941}
+          height={507}
+        />
+      </div>
       <div className="mb-4 flex items-center font-mono text-[12px] text-accent/90"><Terminal size={12} className="mr-1.5" /><span className="opacity-70">$</span><span className="ml-1.5">status --coming-soon</span><Cursor /></div>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Teams build digital solutions to real problems facing Limerick, then pitch to a panel of judges for a cash prize. The aim is to bring the concept of a computer science hackathon into a more mainstream view and include a range of sectors such as Marketing , Finance &amp; Engineering students &amp; graduates into the space to solve these problems , compete and collaborate. Hopefully this may spark new start-ups, Employers will be present reviewing the talent and if suitable will be offering opportunities such as Internships, Placements &amp; Grants. Ultimately these teams will be competing for major cash prizes or valuable items like laptop's.</p>
       <HackFlow />
