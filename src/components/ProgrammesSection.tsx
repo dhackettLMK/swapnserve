@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import hackathonLogo from "@/assets/swapnserve-hackathon-logo.png";
 import fashionShowLogo from "@/assets/fashion-show-logo-light.png";
 import fashionShowLogoSmall from "@/assets/fashion-show-logo-light-sm.png";
-import fitnessLogo from "@/assets/swapnserve-fitness.png.asset.json";
+import fitnessLogo from "@/assets/swapnserve-fitness-gold.png.asset.json";
 
 
 const MatrixRain = () => {
@@ -170,15 +170,15 @@ export default function ProgrammesSection() {
             <HackathonCard />
             <SwapCard />
           </div>
-          <section aria-labelledby="fitness-heading" className="programme-card-depth grid min-w-0 items-center gap-6 overflow-hidden rounded-xl border border-primary-foreground/10 bg-secondary p-6 text-secondary-foreground md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:p-10">
-            <div className="flex justify-center md:justify-start">
-              <img src={fitnessLogo.url} alt="Swap'N'Serve Fitness" width={1920} height={1920} loading="lazy" decoding="async" className="programme-logo-depth h-auto w-64 max-w-full md:w-80" />
+          <section aria-labelledby="fitness-heading" className="fitness-card grid min-w-0 items-center gap-8 overflow-hidden rounded-xl border border-primary/15 bg-card p-5 text-card-foreground md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:p-8">
+            <div className="fitness-logo-stage flex min-w-0 items-center justify-center rounded-lg border border-primary-foreground/20 bg-primary px-5 py-2 md:py-6">
+              <img src={fitnessLogo.url} alt="Swap'N'Serve Fitness" width={1920} height={1920} loading="lazy" decoding="async" className="fitness-logo-depth h-auto w-64 max-w-full md:w-80" />
             </div>
             <div className="max-w-xl">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-accent">Community movement / Being explored</p>
-              <h3 id="fitness-heading" className="mb-5 font-section text-3xl font-semibold leading-tight md:text-4xl">Monthly pop-up fitness events</h3>
-              <p className="text-base leading-relaxed text-secondary-foreground/85">We're exploring informal fitness pop-ups as another way to bring people together in Limerick, get moving and meet others.</p>
-              <p className="mt-4 border-l-2 border-accent/40 pl-4 text-sm leading-relaxed text-secondary-foreground/70">Monthly sessions are an ambition, not a confirmed schedule. Dates, locations and the format would depend on the support and resources available.</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Community movement / Being explored</p>
+              <h3 id="fitness-heading" className="mb-5 font-section text-3xl font-semibold leading-tight text-primary md:text-4xl">Monthly pop-up fitness events</h3>
+              <p className="text-base leading-relaxed text-card-foreground">We're exploring informal fitness pop-ups as another way to bring people together in Limerick, get moving and meet others.</p>
+              <p className="mt-6 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">Monthly sessions are an ambition, not a confirmed schedule. Dates, locations and the format would depend on the support and resources available.</p>
             </div>
           </section>
         </div>
