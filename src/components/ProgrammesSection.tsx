@@ -114,7 +114,7 @@ const Hanger = ({ delay, left, top, duration, garment }: { delay: number; left: 
 );
 
 const SwapCard = () => (
-  <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} whileHover={{ y: -4 }} className="group relative flex min-w-0 flex-col overflow-hidden rounded-xl bg-primary p-6 text-primary-foreground md:p-8">
+  <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} whileHover={{ y: -4 }} className="programme-card-depth group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-primary-foreground/10 bg-primary p-6 text-primary-foreground md:p-8">
     <svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]">
       <g stroke="hsl(var(--primary-foreground))" strokeWidth="2" strokeLinecap="round" fill="none">
         <line x1="40" y1="60" x2="360" y2="60" /><line x1="40" y1="60" x2="40" y2="260" /><line x1="360" y1="60" x2="360" y2="260" />
@@ -136,17 +136,19 @@ const SwapCard = () => (
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Shirt size={16} className="text-accent" /> 02</span>
         <span className="flex items-center gap-2 uppercase tracking-[0.16em] text-accent"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent" /></span>Coming Soon</span></div>
       <h3 className="sr-only">Swap'N'Serve 3 &amp; Fashion Show</h3>
+      <div className="mb-6 border-b border-primary-foreground/15 pb-6">
       <img
         src={fashionShowLogo}
         srcSet={`${fashionShowLogoSmall} 758w, ${fashionShowLogo} 1516w`}
         sizes="256px"
         alt="Swap'N'Serve 3 and Fashion Show"
-        className="mb-5 h-auto w-56 max-w-full sm:w-64"
+        className="programme-logo-depth h-auto w-56 max-w-full sm:w-64"
         loading="lazy"
         decoding="async"
         width={1516}
         height={526}
       />
+      </div>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Our flagship clothing redistribution event. Quality donated clothing, sorted by volunteers and offered at €1 per item or free where appropriate. No sign-up, no means testing. Every leftover piece is shared with local charities.<br /><br />We aim to deliver a new cool side project under this event&nbsp; by which as means of promotion we will use all of our donations as stock to facilitate a local fashion show, fully made out of donated second hand clothing.<br /><br />There will be lots of different opportunities for volunteers to make this come to life!</p>
       <a href="/volunteer" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-accent underline underline-offset-4 transition-colors hover:text-primary-foreground">Sign up here <ArrowRight size={15} /></a>
       <a href="#how-it-works" className="mt-7 inline-flex items-center gap-2 rounded-full border border-accent bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground">See how it works <ArrowRight size={15} /></a>
