@@ -6,7 +6,6 @@ import ImpactSnapshot from "@/components/ImpactSnapshot";
 import TimelineSection from "@/components/TimelineSection";
 import EventsSection from "@/components/EventsSection";
 import LendAHand from "@/components/LendAHand";
-import InstagramSection from "@/components/InstagramSection";
 import BlogSection from "@/components/BlogSection";
 import FaqSection from "@/components/FaqSection";
 import CtaBanner from "@/components/CtaBanner";
@@ -30,7 +29,6 @@ const Index = () => {
         <EventsSection />
         <LendAHand />
         <BlogSection />
-        <InstagramSection />
         <FaqSection />
         <CtaBanner />
       </main>
