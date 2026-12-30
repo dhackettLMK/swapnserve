@@ -40,15 +40,27 @@ const HackathonCard = () => (
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 01</span></div>
       <h3 className="sr-only">Swap'n'Serve Hackathon</h3>
       <div className="mb-6 border-b border-primary-foreground/15 pb-4">
+      <div className="programme-logo-depth relative w-[240px] max-w-full sm:w-[300px]">
       <img
         src={hackathonLogo}
         alt="Swap'n'Serve Hackathon"
-        className="programme-logo-depth h-auto w-[240px] max-w-full sm:w-[300px]"
+        className="hackathon-logo-static h-auto w-full"
         loading="lazy"
         decoding="async"
         width={1024}
         height={1024}
       />
+      <img
+        src={hackathonLogo}
+        alt=""
+        aria-hidden="true"
+        className="hackathon-logo-dash pointer-events-none absolute inset-0 h-auto w-full"
+        loading="lazy"
+        decoding="async"
+        width={1024}
+        height={1024}
+      />
+      </div>
       </div>
       <div className="mb-4 flex items-center font-mono text-[12px] text-accent/90"><Terminal size={12} className="mr-1.5" /><span className="opacity-70">$</span><span className="ml-1.5">status --coming-soon</span><Cursor /></div>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Teams build digital solutions to real problems, then pitch to a panel of judges for a cash prize. The aim is to bring the concept of a computer science hackathon into a more mainstream view and include a range of sectors such as Marketing , Finance &amp; Engineering students &amp; graduates into the space to solve these problems , compete and collaborate. Hopefully this may spark new start-ups, Employers will be present reviewing the talent and if suitable will be offering opportunities such as Internships, Placements &amp; Grants. Ultimately these teams will be competing for major cash prizes or valuable items like laptop's.</p>

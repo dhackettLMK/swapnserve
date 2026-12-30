@@ -36,6 +36,24 @@
       drop-shadow(0 10px 12px hsl(var(--secondary) / 0.4));
   }
 
+  .hackathon-logo-static {
+    clip-path: polygon(0 0, 100% 0, 100% 78.125%, 90.137% 78.125%, 90.137% 80.469%, 100% 80.469%, 100% 100%, 0 100%);
+  }
+
+  .hackathon-logo-dash {
+    clip-path: inset(78.125% 4.199% 19.531% 90.137%);
+    animation: hackathon-dash-blink 1.2s step-end infinite;
+  }
+
+  @keyframes hackathon-dash-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hackathon-logo-dash { animation: none; }
+  }
+
   @media (min-width: 1280px) {
     .site-header-shell {
       width: calc(100% - 3rem);
