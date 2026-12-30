@@ -1,5 +1,9 @@
 # Roadmap
 
+## 2027 projects title section
+- [x] Refine only the title and introduction, presenting projects as ambitions rather than commitments.
+- [x] Check desktop and mobile presentation and confirm both project cards remain unchanged.
+
 ## Cup finished-event UI
 - [x] Replace public Cup registration promotions with an event archive and thank-you.
 - [x] Update Cup navigation, format context and press event invitations without changing payments or the saved draw.

@@ -154,12 +154,15 @@ export default function ProgrammesSection() {
   return (
     <section id="programmes" className="border-b border-border bg-background py-16 md:py-24">
       <div className="container">
-        <div className="mb-10 grid gap-5 border-b border-border pb-8 md:grid-cols-[1.2fr_1fr] md:items-end">
+        <div className="mb-10 grid gap-6 border-b border-border pb-8 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-12">
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase text-primary">Looking ahead</p>
-            <h2 className="max-w-xl font-section text-3xl font-semibold leading-tight md:text-4xl">Our plans for 2027</h2>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Looking ahead / 2027</p>
+            <h2 className="max-w-xl font-section text-4xl font-semibold leading-tight md:text-5xl">Our plans for 2027</h2>
           </div>
-          <p className="max-w-lg text-base leading-relaxed text-muted-foreground">Two projects, one shared purpose. In 2027, we're planning a Hackathon and Swap'N'Serve 3 &amp; Fashion Show, bringing Limerick's talent, creativity and community together.</p>
+          <div className="max-w-lg space-y-4">
+            <p className="text-base leading-relaxed text-muted-foreground">Two ideas we're exploring for Limerick. Both are ambitions, not confirmed events, and would depend on the people, support and resources available.</p>
+            <p className="border-l-2 border-primary/25 pl-4 text-sm font-medium text-primary">A direction to work towards, not a promise to deliver.</p>
+          </div>
         </div>
         <div className="flex flex-col gap-8">
           <div className="grid min-w-0 gap-6 md:grid-cols-2 md:items-start">
