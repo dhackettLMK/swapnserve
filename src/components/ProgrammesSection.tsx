@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import hackathonLogo from "@/assets/swapnserve-hackathon-logo.png";
 import fashionShowLogo from "@/assets/fashion-show-logo-light.png";
 import fashionShowLogoSmall from "@/assets/fashion-show-logo-light-sm.png";
+import fitnessLogo from "@/assets/swapnserve-fitness.png.asset.json";
 
 
 const MatrixRain = () => {
@@ -160,7 +161,7 @@ export default function ProgrammesSection() {
             <h2 className="max-w-xl font-section text-4xl font-semibold leading-tight md:text-5xl">Our plans for 2027</h2>
           </div>
           <div className="max-w-lg space-y-4">
-            <p className="text-base leading-relaxed text-muted-foreground">Two ideas we're exploring for Limerick. Both are ambitions, not confirmed events, and would depend on the people, support and resources available.</p>
+            <p className="text-base leading-relaxed text-muted-foreground">Ideas we're exploring for Limerick. These are ambitions, not confirmed events, and would depend on the people, support and resources available.</p>
             <p className="border-l-2 border-primary/25 pl-4 text-sm font-medium text-primary">A direction to work towards, not a promise to deliver.</p>
           </div>
         </div>
@@ -169,6 +170,17 @@ export default function ProgrammesSection() {
             <HackathonCard />
             <SwapCard />
           </div>
+          <section aria-labelledby="fitness-heading" className="programme-card-depth grid min-w-0 items-center gap-6 overflow-hidden rounded-xl border border-primary-foreground/10 bg-secondary p-6 text-secondary-foreground md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:p-10">
+            <div className="flex justify-center md:justify-start">
+              <img src={fitnessLogo.url} alt="Swap'N'Serve Fitness" width={1920} height={1920} loading="lazy" decoding="async" className="programme-logo-depth h-auto w-64 max-w-full md:w-80" />
+            </div>
+            <div className="max-w-xl">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-accent">Community movement / Being explored</p>
+              <h3 id="fitness-heading" className="mb-5 font-section text-3xl font-semibold leading-tight md:text-4xl">Monthly pop-up fitness events</h3>
+              <p className="text-base leading-relaxed text-secondary-foreground/85">We're exploring informal fitness pop-ups as another way to bring people together in Limerick, get moving and meet others.</p>
+              <p className="mt-4 border-l-2 border-accent/40 pl-4 text-sm leading-relaxed text-secondary-foreground/70">Monthly sessions are an ambition, not a confirmed schedule. Dates, locations and the format would depend on the support and resources available.</p>
+            </div>
+          </section>
         </div>
       </div>
     </section>
