@@ -4,6 +4,8 @@ import { useMemo } from "react";
 import wordmarkClean from "@/assets/swapnserve-wordmark-clean.png";
 import hackathonLogo from "@/assets/hackathon-logo.png";
 import hackathonLogoSmall from "@/assets/hackathon-logo-sm.png";
+import fashionShowLogo from "@/assets/fashion-show-logo.png";
+import fashionShowLogoSmall from "@/assets/fashion-show-logo-sm.png";
 
 
 const MatrixRain = () => {
@@ -328,7 +330,20 @@ const SwapCard = () => (
     <div className="relative flex h-full flex-col">
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Shirt size={16} className="text-accent" /> 02</span>
         <span className="flex items-center gap-2 uppercase tracking-[0.16em] text-accent"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent" /></span>Coming Soon</span></div>
-      <h3 className="mb-3 text-xl font-semibold md:text-2xl">Swap'N'Serve 3 &amp; Fashion Show</h3>
+      <h3 className="sr-only">Swap'N'Serve 3 &amp; Fashion Show</h3>
+      <div className="mb-4 rounded-xl border border-primary-foreground/10 bg-background px-4 py-4 md:px-6 md:py-5">
+        <img
+          src={fashionShowLogo}
+          srcSet={`${fashionShowLogoSmall} 758w, ${fashionShowLogo} 1516w`}
+          sizes="(min-width: 768px) 44vw, 88vw"
+          alt="Swap'N'Serve 3 and Fashion Show"
+          className="mx-auto h-auto w-full"
+          loading="lazy"
+          decoding="async"
+          width={1516}
+          height={526}
+        />
+      </div>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Our flagship clothing redistribution event. Quality donated clothing, sorted by volunteers and offered at €1 per item or free where appropriate. No sign-up, no means testing. Every leftover piece is shared with local charities.<br /><br />We aim to deliver a new cool side project under this event&nbsp; by which as means of promotion we will use all of our donations as stock to facilitate a local fashion show, fully made out of donated second hand clothing.<br /><br />There will be lots of different opportunities for volunteers to make this come to life!</p>
       <Catwalk />
       <a href="/volunteer" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-accent underline underline-offset-4 transition-colors hover:text-primary-foreground">Sign up here <ArrowRight size={15} /></a>
