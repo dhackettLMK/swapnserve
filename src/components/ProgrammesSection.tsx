@@ -40,8 +40,8 @@ const HackathonCard = () => (
     <div className="relative">
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 01</span></div>
       <h3 className="sr-only">Swap'n'Serve Hackathon</h3>
-      <div className="mb-6 flex justify-center">
-      <div className="hackathon-logo-depth relative w-[260px] max-w-full sm:w-[320px]">
+      <div className="mb-6 h-40 border-b border-primary-foreground/15">
+      <div className="hackathon-logo-depth relative -top-14 w-56 max-w-full sm:w-64">
       <img
         src={hackathonLogo}
         alt="Swap'n'Serve Hackathon"
@@ -133,7 +133,7 @@ const SwapCard = () => (
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Shirt size={16} className="text-accent" /> 02</span>
         <span className="flex items-center gap-2 uppercase tracking-[0.16em] text-accent"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent" /></span>Coming Soon</span></div>
       <h3 className="sr-only">Swap'N'Serve 3 &amp; Fashion Show</h3>
-      <div className="mb-6 border-b border-primary-foreground/15 pb-6">
+      <div className="mb-6 h-40 border-b border-primary-foreground/15">
       <img
         src={fashionShowLogo}
         srcSet={`${fashionShowLogoSmall} 758w, ${fashionShowLogo} 1516w`}
@@ -166,13 +166,13 @@ export default function ProgrammesSection() {
           </div>
         </div>
         <div className="flex flex-col gap-8">
-          <div className="grid min-w-0 gap-6 md:grid-cols-2 md:items-start">
+          <div className="grid min-w-0 gap-6 md:grid-cols-2 md:items-stretch">
             <HackathonCard />
             <SwapCard />
           </div>
           <section aria-labelledby="fitness-heading" className="programme-card-depth grid min-w-0 items-center gap-8 overflow-hidden rounded-xl border border-primary-foreground/10 bg-primary p-6 text-primary-foreground md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:p-8">
-            <div className="flex min-w-0 items-center justify-center px-5 py-2 md:py-6">
-              <img src={fitnessLogo.url} alt="Swap'N'Serve Fitness" width={1920} height={1920} loading="lazy" decoding="async" className="fitness-logo-depth h-auto w-64 max-w-full md:w-80" />
+            <div className="flex min-w-0 items-center justify-start">
+              <img src={fitnessLogo.url} alt="Swap'N'Serve Fitness" width={1920} height={1920} loading="lazy" decoding="async" className="fitness-logo-depth h-auto w-56 max-w-full sm:w-64" />
             </div>
             <div className="max-w-xl">
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-accent">Community movement / Being explored</p>
