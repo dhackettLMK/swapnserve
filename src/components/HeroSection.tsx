@@ -16,7 +16,7 @@ const chips = [
 const HeroSection = () => {
   return (
     <section className="relative overflow-hidden">
-      <div className="relative h-[380px] overflow-hidden bg-primary sm:h-[460px] md:h-[560px]">
+      <div className="relative h-[420px] overflow-hidden bg-primary sm:h-[500px] md:h-[600px] 2xl:h-[700px]">
         <img
           src={heroBg}
           srcSet={`${heroBgSmall} 632w, ${heroBg} 1264w`}
@@ -29,7 +29,26 @@ const HeroSection = () => {
           width={1264}
           height={810}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-primary/15 to-secondary/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/45 via-primary/15 to-secondary/45" />
+
+        <div className="container relative z-10 pt-24 md:pt-28">
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="font-display text-4xl font-bold leading-tight text-primary-foreground sm:text-5xl md:text-6xl"
+          >
+            Swap'n'Serve
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="mt-2 text-base font-medium text-primary-foreground/90 md:text-xl"
+          >
+            For the betterment of Limerick City.
+          </motion.p>
+        </div>
       </div>
 
       <div className="relative bg-secondary">
@@ -42,18 +61,6 @@ const HeroSection = () => {
           >
             LIMERICK · COMMUNITY · OPPORTUNITY
           </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-3 text-balance font-display text-4xl font-bold leading-tight text-primary-foreground sm:text-6xl md:text-7xl"
-          >
-            Swap'n'Serve
-            <span className="mt-3 block text-2xl font-medium text-primary-foreground/90 sm:text-3xl md:text-4xl">
-              For the betterment of Limerick City.
-            </span>
-          </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
