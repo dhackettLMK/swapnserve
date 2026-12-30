@@ -15,25 +15,25 @@ const chips = [
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[640px] overflow-hidden md:min-h-[720px]">
-      <div className="absolute inset-0 bg-primary">
+    <section className="relative overflow-hidden">
+      <div className="relative h-[380px] overflow-hidden bg-primary sm:h-[460px] md:h-[560px]">
         <img
           src={heroBg}
           srcSet={`${heroBgSmall} 632w, ${heroBg} 1264w`}
           sizes="100vw"
           alt="Swap'n'Serve Cup teams and volunteers together on the pitch after the 2026 tournament"
-          className="h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center"
           loading="eager"
           decoding="async"
           fetchPriority="high"
           width={1264}
           height={810}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary/25 via-primary/35 to-secondary/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-primary/15 to-secondary/45" />
       </div>
 
-      <div className="container relative z-10 flex min-h-[640px] items-end pt-28 pb-3 md:min-h-[720px] md:pt-40 md:pb-3">
-        <div className="max-w-4xl 2xl:max-w-5xl">
+      <div className="relative bg-secondary">
+        <div className="container py-8 md:py-12">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -50,14 +50,16 @@ const HeroSection = () => {
             className="mb-3 text-balance font-display text-4xl font-bold leading-tight text-primary-foreground sm:text-6xl md:text-7xl"
           >
             Swap'n'Serve
-            <span className="mt-3 block text-2xl font-medium text-primary-foreground/90 sm:text-3xl md:text-4xl">For the betterment of Limerick City.</span>
+            <span className="mt-3 block text-2xl font-medium text-primary-foreground/90 sm:text-3xl md:text-4xl">
+              For the betterment of Limerick City.
+            </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-4 max-w-2xl text-sm leading-relaxed text-primary-foreground/90 md:mb-5 md:text-lg 2xl:max-w-3xl"
+            className="mb-5 max-w-2xl text-sm leading-relaxed text-primary-foreground/90 md:mb-6 md:text-lg 2xl:max-w-3xl"
           >
             {MISSION_SUMMARY}
           </motion.p>
@@ -66,7 +68,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-3 flex flex-col gap-3 sm:flex-row"
+            className="mb-6 flex flex-col gap-3 sm:flex-row"
           >
             <Button variant="cta" size="lg" asChild className="min-w-[220px] rounded-lg">
               <Link to="/mission">Read our mission statement</Link>
@@ -87,7 +89,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="hidden flex-wrap gap-x-6 gap-y-2 border-t border-primary-foreground/20 pt-5 sm:flex"
+            className="flex flex-wrap gap-x-6 gap-y-2 border-t border-primary-foreground/20 pt-5"
           >
             {chips.map((chip, i) => (
               <motion.span
