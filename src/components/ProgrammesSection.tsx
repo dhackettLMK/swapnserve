@@ -32,22 +32,24 @@ const Cursor = () => (
 );
 
 const HackathonCard = () => (
-  <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} whileHover={{ y: -4 }} className="group relative overflow-hidden rounded-xl bg-primary p-6 text-primary-foreground md:p-8">
+  <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} whileHover={{ y: -4 }} className="programme-card-depth group relative overflow-hidden rounded-xl border border-primary-foreground/10 bg-primary p-6 text-primary-foreground md:p-8">
     <MatrixRain />
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" style={{ backgroundImage: "repeating-linear-gradient(0deg, hsl(var(--accent) / 0.08) 0px, hsl(var(--accent) / 0.08) 1px, transparent 1px, transparent 3px)" }} />
     {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "bottom-3 left-3 border-b border-l", "bottom-3 right-3 border-b border-r"].map((c) => <div key={c} aria-hidden="true" className={`absolute h-3 w-3 border-accent/60 ${c}`} />)}
     <div className="relative">
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 01</span></div>
       <h3 className="sr-only">Swap'n'Serve Hackathon</h3>
+      <div className="mb-6 border-b border-primary-foreground/15 pb-4">
       <img
         src={hackathonLogo}
         alt="Swap'n'Serve Hackathon"
-        className="mb-1 h-auto w-[300px] max-w-full sm:w-[430px]"
+        className="programme-logo-depth h-auto w-[240px] max-w-full sm:w-[300px]"
         loading="lazy"
         decoding="async"
         width={1024}
         height={1024}
       />
+      </div>
       <div className="mb-4 flex items-center font-mono text-[12px] text-accent/90"><Terminal size={12} className="mr-1.5" /><span className="opacity-70">$</span><span className="ml-1.5">status --coming-soon</span><Cursor /></div>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Teams build digital solutions to real problems, then pitch to a panel of judges for a cash prize. The aim is to bring the concept of a computer science hackathon into a more mainstream view and include a range of sectors such as Marketing , Finance &amp; Engineering students &amp; graduates into the space to solve these problems , compete and collaborate. Hopefully this may spark new start-ups, Employers will be present reviewing the talent and if suitable will be offering opportunities such as Internships, Placements &amp; Grants. Ultimately these teams will be competing for major cash prizes or valuable items like laptop's.</p>
       <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">
