@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import { ArrowLeftRight, ArrowRight, Code, Shirt, Terminal } from "lucide-react";
 import { useMemo } from "react";
 import wordmarkClean from "@/assets/swapnserve-wordmark-clean.png";
-import hackathonLogo from "@/assets/hackathon-logo.png";
-import hackathonLogoSmall from "@/assets/hackathon-logo-sm.png";
-import fashionShowLogo from "@/assets/fashion-show-logo.png";
-import fashionShowLogoSmall from "@/assets/fashion-show-logo-sm.png";
+import hackathonLogo from "@/assets/hackathon-logo-light.png";
+import hackathonLogoSmall from "@/assets/hackathon-logo-light-sm.png";
+import fashionShowLogo from "@/assets/fashion-show-logo-light.png";
+import fashionShowLogoSmall from "@/assets/fashion-show-logo-light-sm.png";
 
 
 const MatrixRain = () => {
@@ -97,19 +97,17 @@ const HackathonCard = () => (
     <div className="relative">
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 01</span></div>
       <h3 className="sr-only">Swap'n'Serve Hackathon</h3>
-      <div className="mb-4 rounded-xl border border-primary-foreground/10 bg-background px-4 py-4 md:px-6 md:py-5">
-        <img
-          src={hackathonLogo}
-          srcSet={`${hackathonLogoSmall} 470w, ${hackathonLogo} 941w`}
-          sizes="(min-width: 768px) 44vw, 88vw"
-          alt="Swap'n'Serve Hackathon"
-          className="mx-auto h-auto w-full max-w-[420px]"
-          loading="lazy"
-          decoding="async"
-          width={941}
-          height={507}
-        />
-      </div>
+      <img
+        src={hackathonLogo}
+        srcSet={`${hackathonLogoSmall} 470w, ${hackathonLogo} 941w`}
+        sizes="288px"
+        alt="Swap'n'Serve Hackathon"
+        className="mb-4 h-auto w-72 max-w-full"
+        loading="lazy"
+        decoding="async"
+        width={941}
+        height={507}
+      />
       <div className="mb-4 flex items-center font-mono text-[12px] text-accent/90"><Terminal size={12} className="mr-1.5" /><span className="opacity-70">$</span><span className="ml-1.5">status --coming-soon</span><Cursor /></div>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Teams build digital solutions to real problems facing Limerick, then pitch to a panel of judges for a cash prize. The aim is to bring the concept of a computer science hackathon into a more mainstream view and include a range of sectors such as Marketing , Finance &amp; Engineering students &amp; graduates into the space to solve these problems , compete and collaborate. Hopefully this may spark new start-ups, Employers will be present reviewing the talent and if suitable will be offering opportunities such as Internships, Placements &amp; Grants. Ultimately these teams will be competing for major cash prizes or valuable items like laptop's.</p>
       <HackFlow />
@@ -331,19 +329,17 @@ const SwapCard = () => (
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold"><span className="flex items-center gap-2 text-primary-foreground/70"><Shirt size={16} className="text-accent" /> 02</span>
         <span className="flex items-center gap-2 uppercase tracking-[0.16em] text-accent"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent" /></span>Coming Soon</span></div>
       <h3 className="sr-only">Swap'N'Serve 3 &amp; Fashion Show</h3>
-      <div className="mb-5 w-fit rounded-lg border border-primary-foreground/10 bg-background px-3 py-2.5">
-        <img
-          src={fashionShowLogo}
-          srcSet={`${fashionShowLogoSmall} 758w, ${fashionShowLogo} 1516w`}
-          sizes="256px"
-          alt="Swap'N'Serve 3 and Fashion Show"
-          className="h-auto w-56 max-w-full sm:w-64"
-          loading="lazy"
-          decoding="async"
-          width={1516}
-          height={526}
-        />
-      </div>
+      <img
+        src={fashionShowLogo}
+        srcSet={`${fashionShowLogoSmall} 758w, ${fashionShowLogo} 1516w`}
+        sizes="256px"
+        alt="Swap'N'Serve 3 and Fashion Show"
+        className="mb-5 h-auto w-56 max-w-full sm:w-64"
+        loading="lazy"
+        decoding="async"
+        width={1516}
+        height={526}
+      />
       <p className="text-sm leading-relaxed text-primary-foreground/85">Our flagship clothing redistribution event. Quality donated clothing, sorted by volunteers and offered at €1 per item or free where appropriate. No sign-up, no means testing. Every leftover piece is shared with local charities.<br /><br />We aim to deliver a new cool side project under this event&nbsp; by which as means of promotion we will use all of our donations as stock to facilitate a local fashion show, fully made out of donated second hand clothing.<br /><br />There will be lots of different opportunities for volunteers to make this come to life!</p>
       <Catwalk />
       <a href="/volunteer" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-accent underline underline-offset-4 transition-colors hover:text-primary-foreground">Sign up here <ArrowRight size={15} /></a>
