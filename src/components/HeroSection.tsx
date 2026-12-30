@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Recycle, Heart, Users, Leaf } from "lucide-react";
-import heroBg from "@/assets/hero-community.jpg";
-import heroBgSmall from "@/assets/hero-community-sm.jpg";
+import heroBg from "@/assets/hero-cup-2026.jpg";
+import heroBgSmall from "@/assets/hero-cup-2026-sm.jpg";
 import { MISSION_SUMMARY } from "@/content/mission";
 
 const chips = [
@@ -21,13 +21,13 @@ const HeroSection = () => {
           src={heroBg}
           srcSet={`${heroBgSmall} 632w, ${heroBg} 1264w`}
           sizes="100vw"
-          alt="The Swap'n'Serve volunteer team at a community event in Limerick"
+          alt="Swap'n'Serve Cup teams and volunteers together on the pitch after the 2026 tournament"
           className="h-full w-full object-cover object-center"
           loading="eager"
           decoding="async"
           fetchPriority="high"
           width={1264}
-          height={848}
+          height={810}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 via-primary/65 to-secondary/90" />
       </div>
