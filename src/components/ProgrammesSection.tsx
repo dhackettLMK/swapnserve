@@ -40,8 +40,8 @@ const HackathonCard = () => (
     <div className="relative">
       <div className="mb-4 flex items-center justify-between gap-3 text-xs font-semibold text-primary-foreground/70"><span className="flex items-center gap-2"><Code size={16} className="text-accent" /> 01</span></div>
       <h3 className="sr-only">Swap'n'Serve Hackathon</h3>
-      <div className="hackathon-logo-stage mb-6 flex justify-center rounded-lg border border-primary-foreground/20 px-3">
-      <div className="hackathon-logo-depth relative w-[260px] max-w-full sm:w-[320px]">
+      <div className="mb-6 flex justify-center">
+      <div className="relative w-[260px] max-w-full sm:w-[320px]">
       <img
         src={hackathonLogo}
         alt="Swap'n'Serve Hackathon"
