@@ -32,13 +32,13 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/25 via-primary/35 to-secondary/80" />
       </div>
 
-      <div className="container relative z-10 flex min-h-[640px] items-end pt-28 pb-8 md:min-h-[720px] md:pt-40 md:pb-20">
+      <div className="container relative z-10 flex min-h-[640px] items-end pt-28 pb-3 md:min-h-[720px] md:pt-40 md:pb-3">
         <div className="max-w-4xl 2xl:max-w-5xl">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase text-primary-foreground/80"
+            className="mb-3 inline-flex items-center gap-3 text-xs font-semibold uppercase text-primary-foreground/80"
           >
             LIMERICK · COMMUNITY · OPPORTUNITY
           </motion.p>
@@ -47,7 +47,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-6 text-balance font-display text-4xl font-bold leading-tight text-primary-foreground sm:text-6xl md:text-7xl"
+            className="mb-3 text-balance font-display text-4xl font-bold leading-tight text-primary-foreground sm:text-6xl md:text-7xl"
           >
             Swap'n'Serve
             <span className="mt-3 block text-2xl font-medium text-primary-foreground/90 sm:text-3xl md:text-4xl">For the betterment of Limerick City.</span>
@@ -57,7 +57,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-6 max-w-2xl text-sm leading-relaxed text-primary-foreground/90 md:mb-8 md:text-lg 2xl:max-w-3xl"
+            className="mb-4 max-w-2xl text-sm leading-relaxed text-primary-foreground/90 md:mb-5 md:text-lg 2xl:max-w-3xl"
           >
             {MISSION_SUMMARY}
           </motion.p>
@@ -66,7 +66,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-5 flex flex-col gap-3 sm:flex-row"
+            className="mb-3 flex flex-col gap-3 sm:flex-row"
           >
             <Button variant="cta" size="lg" asChild className="min-w-[220px] rounded-lg">
               <Link to="/mission">Read our mission statement</Link>
@@ -82,8 +82,6 @@ const HeroSection = () => {
               </Link>
             </Button>
           </motion.div>
-
-          <div className="mb-4 md:mb-8" />
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
