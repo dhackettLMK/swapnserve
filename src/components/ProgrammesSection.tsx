@@ -99,14 +99,14 @@ const HackathonCard = () => (
       <h3 className="sr-only">Swap'n'Serve Hackathon</h3>
       <img
         src={hackathonLogo}
-        srcSet={`${hackathonLogoSmall} 470w, ${hackathonLogo} 941w`}
+        srcSet={`${hackathonLogoSmall} 470w, ${hackathonLogo} 892w`}
         sizes="288px"
         alt="Swap'n'Serve Hackathon"
         className="mb-4 h-auto w-72 max-w-full"
         loading="lazy"
         decoding="async"
-        width={941}
-        height={507}
+        width={892}
+        height={374}
       />
       <div className="mb-4 flex items-center font-mono text-[12px] text-accent/90"><Terminal size={12} className="mr-1.5" /><span className="opacity-70">$</span><span className="ml-1.5">status --coming-soon</span><Cursor /></div>
       <p className="text-sm leading-relaxed text-primary-foreground/85">Teams build digital solutions to real problems facing Limerick, then pitch to a panel of judges for a cash prize. The aim is to bring the concept of a computer science hackathon into a more mainstream view and include a range of sectors such as Marketing , Finance &amp; Engineering students &amp; graduates into the space to solve these problems , compete and collaborate. Hopefully this may spark new start-ups, Employers will be present reviewing the talent and if suitable will be offering opportunities such as Internships, Placements &amp; Grants. Ultimately these teams will be competing for major cash prizes or valuable items like laptop's.</p>
